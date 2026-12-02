@@ -11,7 +11,9 @@ import {
   Award, 
   CheckCircle, 
   Sparkles,
-  AlertCircle
+  AlertCircle,
+  ChevronDown,
+  ChevronUp
 } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { providersAPI } from '../../services/api';
@@ -24,10 +26,13 @@ export default function TechnicianSpotlight({ onSelectTechnician }) {
   const { selectedCity } = useAuth();
   const { t } = useLanguage();
   const [technicians, setTechnicians] = useState([]);
+  const [showAll, setShowAll] = useState(false);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
+  const INITIAL_LIMIT = 3;
 
   useEffect(() => {
+    setShowAll(false);
     let isMounted = true;
     const fetchProviders = async () => {
       try {
@@ -126,7 +131,7 @@ export default function TechnicianSpotlight({ onSelectTechnician }) {
             gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))',
             gap: '24px'
           }}>
-            {technicians.map((tech) => {
+            {(showAll ? technicians : technicians.slice(0, INITIAL_LIMIT)).map((tech) => {
               const techId = tech._id || tech.providerId;
               const skills = tech.skills || [tech.specialty || 'General Trade'];
               const hasRating = tech.ratingAvg !== null && tech.ratingAvg !== undefined && tech.ratingCount > 0;
@@ -258,6 +263,32 @@ export default function TechnicianSpotlight({ onSelectTechnician }) {
                 </div>
               );
             })}
+          </div>
+        )}
+
+        {!loading && !error && technicians.length > INITIAL_LIMIT && (
+          <div style={{ display: 'flex', justifyContent: 'center', marginTop: '36px' }}>
+            <button
+              type="button"
+              className="btn btn-outline btn-md"
+              onClick={() => setShowAll((prev) => !prev)}
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '8px',
+                padding: '10px 24px',
+                borderRadius: 'var(--radius-full)',
+                fontWeight: 700,
+                backgroundColor: '#FFFFFF'
+              }}
+            >
+              <span>
+                {showAll
+                  ? t('home.showLess', 'Show Less')
+                  : `${t('home.seeMoreSpecialists', 'See More Specialists')} (${technicians.length - INITIAL_LIMIT})`}
+              </span>
+              {showAll ? <ChevronUp size={16} /> : <ChevronDown size={16} />}
+            </button>
           </div>
         )}
 

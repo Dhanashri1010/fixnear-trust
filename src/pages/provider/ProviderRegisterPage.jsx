@@ -429,8 +429,7 @@ export default function ProviderRegisterPage() {
               type="button"
               className="btn btn-primary"
               onClick={async () => {
-                await logOut();
-                navigate('/signup?role=provider&redirect=/provider/register');
+                await logOut('/signup?role=provider&redirect=/provider/register');
               }}
               style={{ width: '100%', justifyContent: 'center' }}
             >

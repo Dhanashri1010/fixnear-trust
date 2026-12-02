@@ -1,13 +1,14 @@
 import React, { useState, useEffect } from 'react';
-import { 
-  Wind, 
-  Droplets, 
-  Zap, 
-  Tv, 
-  Hammer, 
-  Sparkles, 
-  ArrowUpRight,
-  Wrench
+import {
+  Wind,
+  Droplets,
+  Zap,
+  Tv,
+  Hammer,
+  Sparkles,
+  Wrench,
+  LayoutGrid,
+  ChevronUp
 } from 'lucide-react';
 import { servicesAPI } from '../../services/api';
 import { useLanguage } from '../../context/LanguageContext';
@@ -24,8 +25,10 @@ const ICON_MAP = {
 
 export default function ServiceCategories({ selectedCategoryId, onSelectCategory }) {
   const [categories, setCategories] = useState([]);
+  const [showAll, setShowAll] = useState(false);
   const [loading, setLoading] = useState(true);
   const { t } = useLanguage();
+  const INITIAL_LIMIT = 4;
 
   useEffect(() => {
     let isMounted = true;
@@ -47,160 +50,134 @@ export default function ServiceCategories({ selectedCategoryId, onSelectCategory
     };
   }, []);
 
+  const hasMore = categories.length > INITIAL_LIMIT;
+  const visibleCategories = showAll || !hasMore ? categories : categories.slice(0, INITIAL_LIMIT);
+
   return (
-    <section id="services" className="section-spacing" style={{ backgroundColor: 'transparent' }}>
+    <section
+      id="services"
+      style={{
+        backgroundColor: 'rgba(255, 255, 255, 0.92)',
+        padding: '28px 0 64px 0',
+        borderBottom: '1px solid var(--border-light)'
+      }}
+    >
       <div className="container">
-        
-        {/* Section Header */}
-        <div style={{ textAlign: 'center', maxWidth: '640px', margin: '0 auto 48px auto' }}>
+
+        {/* Centered Section Header matching Reference */}
+        <div style={{ textAlign: 'center', maxWidth: '640px', margin: '0 auto 36px auto' }}>
           <div style={{ display: 'inline-flex', marginBottom: '12px' }}>
-            <span className="badge badge-forest">
-              {t('common.verifiedBadge', 'Verified Service Catalog')}
+            <span style={{
+              fontSize: '12px',
+              fontWeight: 700,
+              color: 'var(--forest-800)',
+              backgroundColor: '#FFFFFF',
+              border: '1px solid var(--border-light)',
+              padding: '5px 16px',
+              borderRadius: 'var(--radius-full)',
+              boxShadow: 'var(--shadow-sm)'
+            }}>
+              {t('home.ourServicesBadge', 'Our Services')}
             </span>
           </div>
-          <h2 style={{ fontSize: '32px', fontWeight: 800, marginBottom: '12px', letterSpacing: '-0.02em' }}>
+          <h2 style={{ fontSize: '30px', fontWeight: 800, marginBottom: '8px', letterSpacing: '-0.02em', color: 'var(--forest-900)' }}>
             {t('home.browseCategories', 'Browse Essential Home Services')}
           </h2>
-          <p style={{ color: 'var(--text-secondary)', fontSize: '16px' }}>
-            {t('home.browseSubtitle', 'All services feature upfront rate cards, OEM-compliant spares, and certified technicians. No doorstep surprises.')}
+          <p style={{ color: 'var(--text-secondary)', fontSize: '15px' }}>
+            {t('home.browseSubtitle', 'Choose from a wide range of home maintenance and repair services')}
           </p>
         </div>
 
-        {/* Categories Grid */}
+        {/* Loading / Empty */}
         {loading && (
-          <div style={{ textAlign: 'center', padding: '32px', color: 'var(--text-muted)' }}>
-            {t('catalog.loadingCategories', 'Loading categories from server...')}
+          <div style={{ textAlign: 'center', padding: '28px', color: 'var(--text-muted)' }}>
+            {t('catalog.loadingCategories', 'Loading home services...')}
           </div>
         )}
 
         {!loading && categories.length === 0 && (
-          <div style={{ textAlign: 'center', padding: '32px', color: 'var(--text-muted)' }}>
+          <div style={{ textAlign: 'center', padding: '28px', color: 'var(--text-muted)' }}>
             {t('catalog.noActiveCategories', 'No active categories found.')}
           </div>
         )}
 
-        <div style={{
-          display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))',
-          gap: '24px'
-        }}>
-          {categories.map((cat) => {
-            const IconComponent = ICON_MAP[cat.icon] || Wrench;
-            const isSelected = selectedCategoryId === cat.categoryId;
+        {/* Horizontal Icon Tile Grid + Compact More Services Expander */}
+        {!loading && categories.length > 0 && (
+          <div className="fn-cat-row">
+            {visibleCategories.map((cat) => {
+              const IconComponent = ICON_MAP[cat.icon] || Wrench;
+              const isSelected = selectedCategoryId === cat.categoryId;
 
-            return (
-              <div 
-                key={cat.categoryId || cat._id}
-                className="card card-hover"
-                onClick={() => onSelectCategory(cat.categoryId)}
+              return (
+                <button
+                  key={cat.categoryId || cat._id}
+                  type="button"
+                  className="fn-cat-tile"
+                  onClick={() => onSelectCategory(cat.categoryId)}
+                  style={{
+                    borderColor: isSelected ? 'var(--forest-700)' : 'var(--border-light)',
+                    borderWidth: isSelected ? '2px' : '1px'
+                  }}
+                >
+                  <div className="fn-cat-icon-box">
+                    <IconComponent size={24} />
+                  </div>
+                  <div style={{
+                    fontSize: '14px',
+                    fontWeight: 700,
+                    color: 'var(--forest-900)',
+                    lineHeight: 1.3
+                  }}>
+                    {t(`categories.${cat.categoryId}`, cat.name)}
+                  </div>
+                  <div style={{
+                    fontSize: '11.5px',
+                    fontWeight: 600,
+                    color: 'var(--forest-700)'
+                  }}>
+                    {`${t('catalog.startingFrom', 'Starting from')} ₹${cat.startingPrice}`}
+                  </div>
+                </button>
+              );
+            })}
+
+            {hasMore && (
+              <button
+                type="button"
+                className="fn-cat-tile"
+                onClick={() => setShowAll((prev) => !prev)}
                 style={{
-                  padding: '20px',
-                  borderRadius: 'var(--radius-lg)',
-                  cursor: 'pointer',
-                  border: isSelected ? '2px solid var(--forest-700)' : '1px solid var(--border-light)',
-                  backgroundColor: '#FFFFFF',
-                  position: 'relative',
-                  overflow: 'hidden',
-                  display: 'flex',
-                  flexDirection: 'column',
-                  justifyContent: 'space-between'
+                  backgroundColor: showAll ? 'var(--forest-50)' : '#FFFFFF',
+                  borderStyle: 'dashed',
+                  borderColor: 'var(--forest-300, #A8C4B4)'
                 }}
               >
-                {cat.image ? (
+                <div className="fn-cat-icon-box">
+                  {showAll ? <ChevronUp size={24} /> : <LayoutGrid size={24} />}
+                </div>
+                <div style={{
+                  fontSize: '14px',
+                  fontWeight: 700,
+                  color: 'var(--forest-800)',
+                  lineHeight: 1.3
+                }}>
+                  {showAll
+                    ? t('home.showLess', 'Show Less')
+                    : t('home.moreServices', 'More Services')}
+                </div>
+                {!showAll && (
                   <div style={{
-                    height: '140px',
-                    width: '100%',
-                    marginBottom: '16px',
-                    borderRadius: '12px',
-                    overflow: 'hidden',
-                    position: 'relative',
-                    backgroundColor: 'var(--forest-50)'
+                    fontSize: '11.5px',
+                    fontWeight: 600,
+                    color: 'var(--text-secondary)'
                   }}>
-                    <img 
-                      src={cat.image} 
-                      alt={cat.name} 
-                      style={{ width: '100%', height: '100%', objectFit: 'cover' }} 
-                    />
-                    <div style={{
-                      position: 'absolute',
-                      top: '10px',
-                      left: '10px',
-                      width: '36px',
-                      height: '36px',
-                      borderRadius: '10px',
-                      backgroundColor: 'rgba(255, 255, 255, 0.94)',
-                      backdropFilter: 'blur(4px)',
-                      display: 'flex',
-                      alignItems: 'center',
-                      justifyContent: 'center',
-                      color: 'var(--forest-800)',
-                      boxShadow: 'var(--shadow-sm)'
-                    }}>
-                      <IconComponent size={20} />
-                    </div>
-                    {cat.badge && (
-                      <span className="badge badge-forest" style={{
-                        position: 'absolute',
-                        top: '10px',
-                        right: '10px',
-                        fontSize: '11px',
-                        boxShadow: 'var(--shadow-sm)'
-                      }}>
-                        {cat.badge}
-                      </span>
-                    )}
-                  </div>
-                ) : (
-                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '16px' }}>
-                    <div style={{
-                      width: '48px',
-                      height: '48px',
-                      borderRadius: '12px',
-                      backgroundColor: cat.accentBg || 'var(--forest-50)',
-                      display: 'flex',
-                      alignItems: 'center',
-                      justifyContent: 'center',
-                      color: cat.accentText || 'var(--forest-800)'
-                    }}>
-                      <IconComponent size={24} />
-                    </div>
-
-                    {cat.badge && (
-                      <span className="badge badge-forest" style={{ fontSize: '11px' }}>
-                        {cat.badge}
-                      </span>
-                    )}
+                    {`+${categories.length - INITIAL_LIMIT}`}
                   </div>
                 )}
-
-                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '6px' }}>
-                  <h3 style={{ fontSize: '18px', fontWeight: 700, color: 'var(--forest-900)' }}>
-                    {t(`categories.${cat.categoryId}`, cat.name)}
-                  </h3>
-                  <ArrowUpRight size={18} color="var(--forest-700)" />
-                </div>
-
-                <p style={{ fontSize: '13.5px', color: 'var(--text-secondary)', lineHeight: 1.5, marginBottom: '16px', minHeight: '40px' }}>
-                  {cat.tagline}
-                </p>
-
-                <div style={{
-                  paddingTop: '14px',
-                  borderTop: '1px solid var(--border-light)',
-                  display: 'flex',
-                  justifyContent: 'space-between',
-                  alignItems: 'center',
-                  fontSize: '13px'
-                }}>
-                  <span style={{ color: 'var(--text-muted)' }}>{t('catalog.startingFrom', 'Starting from')}</span>
-                  <span style={{ fontWeight: 800, fontSize: '16px', color: 'var(--forest-800)' }}>
-                    ₹{cat.startingPrice}
-                  </span>
-                </div>
-              </div>
-            );
-          })}
-        </div>
+              </button>
+            )}
+          </div>
+        )}
 
       </div>
     </section>

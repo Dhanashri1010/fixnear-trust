@@ -1,355 +1,388 @@
-import React, { useState, useEffect } from 'react';
-import { 
-  Search, 
-  ShieldCheck, 
-  BadgeCheck, 
-  Clock, 
-  Star, 
-  ArrowRight, 
+import React, { useState } from 'react';
+import {
+  Search,
+  ShieldCheck,
+  CalendarCheck,
+  Award,
   Sparkles,
-  CheckCircle2,
-  Wrench
+  Wrench,
+  Zap,
+  Wind,
+  Droplets,
+  Tv,
+  IndianRupee,
+  CheckCircle2
 } from 'lucide-react';
-import { providersAPI } from '../../services/api';
-import { useAuth } from '../../context/AuthContext';
 import { useLanguage } from '../../context/LanguageContext';
-import InitialsAvatar from '../common/InitialsAvatar';
 import AiServiceAssistantModal from './AiServiceAssistantModal';
 
-export default function HeroSection({ onSearch, onSelectCategory, onOpenBookingModal }) {
+export default function HeroSection({ onSearch, onSelectCategory }) {
   const [searchTerm, setSearchTerm] = useState('');
-  const [topProvider, setTopProvider] = useState(null);
   const [isAiModalOpen, setIsAiModalOpen] = useState(false);
-  const { selectedCity } = useAuth();
+  const [imgError, setImgError] = useState(false);
   const { t } = useLanguage();
 
-  useEffect(() => {
-    let isMounted = true;
-    providersAPI.getProviders({ city: selectedCity || 'Mumbai' })
-      .then((res) => {
-        if (isMounted && res.success && res.providers && res.providers.length > 0) {
-          setTopProvider(res.providers[0]);
-        }
-      })
-      .catch(() => {});
-    return () => {
-      isMounted = false;
-    };
-  }, [selectedCity]);
+  const handleSubmitSearch = (e) => {
+    if (e) e.preventDefault();
+    if (onSearch) onSearch(searchTerm);
+  };
 
-  const quickPills = [
-    { labelKey: "ac-cooling", defaultLabel: "AC Jet Service", category: "ac-cooling" },
-    { labelKey: "plumbing", defaultLabel: "Tap & Pipe Leak", category: "plumbing" },
-    { labelKey: "electrical", defaultLabel: "MCB Tripping Fix", category: "electrical" },
-    { labelKey: "appliances", defaultLabel: "RO Water Filter", category: "appliances" }
+  const quickSideTiles = [
+    {
+      id: 'plumbing',
+      icon: Droplets,
+      label: t('categories.plumbing', 'Plumbing'),
+      category: 'plumbing',
+      iconBg: 'var(--soft-blue)',
+      iconColor: 'var(--navy-800)',
+      delay: '0s',
+      anim: 'fn-hero-tile-a'
+    },
+    {
+      id: 'electrical',
+      icon: Zap,
+      label: t('categories.electrical', 'Electrical'),
+      category: 'electrical',
+      iconBg: 'var(--gold-100)',
+      iconColor: '#9C6C1E',
+      delay: '0.4s',
+      anim: 'fn-hero-tile-b'
+    },
+    {
+      id: 'ac-cooling',
+      icon: Wind,
+      label: t('categories.ac-cooling', 'AC Service'),
+      category: 'ac-cooling',
+      iconBg: 'var(--soft-blue)',
+      iconColor: 'var(--navy-800)',
+      delay: '0.8s',
+      anim: 'fn-hero-tile-a'
+    },
+    {
+      id: 'appliances',
+      icon: Tv,
+      label: t('categories.appliances', 'Appliance'),
+      category: 'appliances',
+      iconBg: 'var(--gold-100)',
+      iconColor: '#9C6C1E',
+      delay: '1.2s',
+      anim: 'fn-hero-tile-b'
+    }
+  ];
+
+  const trustHighlights = [
+    { icon: CalendarCheck, label: t('home.step1Title', 'Easy Booking') },
+    { icon: ShieldCheck, label: t('home.verifiedPros', 'Verified Technicians') },
+    { icon: IndianRupee, label: t('home.transparentPricing', 'Transparent Pricing') },
+    { icon: Award, label: t('home.warrantyBadgeHero', '30-Day Warranty') }
   ];
 
   return (
-    <section style={{ 
-      backgroundColor: 'transparent', 
-      padding: '56px 0 64px 0',
-      borderBottom: '1px solid var(--border-light)',
-      position: 'relative'
-    }}>
-      <div className="container">
-        <div className="hero-grid">
-          
-          {/* Left Column: Value Proposition & Search */}
-          <div>
-            {/* Trust Pill */}
-            <div style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', marginBottom: '20px' }}>
-              <span className="badge badge-forest" style={{ padding: '6px 14px', fontSize: '13px' }}>
-                <ShieldCheck size={16} />
-                {t('common.verifiedBadge', 'FixNear Trust Standard')}
-              </span>
-              <span style={{ fontSize: '13px', color: 'var(--text-muted)' }}>
-                {t('common.warrantyBadge', '30-Day FixNear Warranty')}
-              </span>
-            </div>
+    <section className="fn-hero-band">
+      <div className="container" style={{ position: 'relative', zIndex: 2 }}>
 
-            {/* Main Headline */}
+        {/* Top Micro Trust Strip */}
+        <div style={{
+          display: 'inline-flex',
+          alignItems: 'center',
+          flexWrap: 'wrap',
+          gap: '14px',
+          padding: '7px 16px',
+          borderRadius: 'var(--radius-full)',
+          backgroundColor: 'rgba(255, 255, 255, 0.85)',
+          border: '1px solid var(--border-light)',
+          fontSize: '12px',
+          fontWeight: 700,
+          color: 'var(--navy-800)',
+          marginBottom: '20px',
+          boxShadow: 'var(--shadow-sm)'
+        }}>
+          <span style={{ display: 'inline-flex', alignItems: 'center', gap: '5px' }}>
+            <CheckCircle2 size={14} color="#D5A34D" />
+            {t('home.verifiedPros', 'Verified Professionals')}
+          </span>
+          <span style={{ color: 'var(--border-light)' }}>|</span>
+          <span>{t('home.transparentPricing', 'Transparent Pricing')}</span>
+          <span style={{ color: 'var(--border-light)' }}>|</span>
+          <span>{t('home.warrantyBadgeHero', 'Service Warranty')}</span>
+        </div>
+
+        <div className="hero-grid" style={{ marginBottom: '34px' }}>
+
+          {/* Left Column: Bold Headline + Search + AI Helper */}
+          <div>
             <h1 style={{
-              fontSize: '44px',
+              fontSize: 'clamp(34px, 4.2vw, 52px)',
               fontWeight: 800,
-              color: 'var(--text-primary)',
-              lineHeight: 1.15,
+              color: 'var(--navy-900)',
+              lineHeight: 1.12,
               letterSpacing: '-0.03em',
-              marginBottom: '18px'
+              marginBottom: '16px'
             }}>
-              {t('home.heroTitle', 'Intelligent, Honest Home Services.')}{' '}
-              <span style={{ color: 'var(--forest-700)' }}>
-                {t('home.heroSubtitle', 'Fixed Right the First Time.')}
+              {t('home.heroTitle', 'Home Services,')}{' '}
+              <span style={{ color: '#B88228', display: 'inline-block' }}>
+                {t('home.heroSubtitle', 'Made Simple.')}
               </span>
             </h1>
 
-            {/* Subtext */}
             <p style={{
-              fontSize: '17px',
+              fontSize: '16.5px',
               color: 'var(--text-secondary)',
               lineHeight: 1.6,
-              marginBottom: '32px',
-              maxWidth: '540px'
+              marginBottom: '26px',
+              maxWidth: '510px'
             }}>
-              {t('home.heroDesc', 'Explore transparent service rates, certified local specialists, and a 30-day workmanship guarantee. Zero hidden callout fees, zero surprise pricing.')}
+              {t('home.heroDesc', 'Book trusted professionals for plumbing, electrical, AC servicing, appliance repair and more — all in one place.')}
             </p>
 
-            {/* Interactive Search Bar Box */}
-            <div style={{
-              backgroundColor: 'var(--bg-card)',
-              border: '1.5px solid var(--border-light)',
-              borderRadius: 'var(--radius-md)',
-              padding: '8px',
-              boxShadow: 'var(--shadow-md)',
-              display: 'flex',
-              alignItems: 'center',
-              gap: '12px',
-              maxWidth: '560px',
-              marginBottom: '20px'
-            }}>
-              <div style={{ paddingLeft: '12px', color: 'var(--forest-700)', display: 'flex' }}>
-                <Search size={22} />
-              </div>
-              <input 
-                type="text" 
-                placeholder={t('home.searchPlaceholder', 'What needs repair? (e.g., Split AC, Pipe leak, MCB tripping)')}
-                value={searchTerm}
-                onChange={(e) => setSearchTerm(e.target.value)}
-                onKeyDown={(e) => e.key === 'Enter' && onSearch(searchTerm)}
-                style={{
-                  flex: 1,
-                  border: 'none',
-                  background: 'none',
-                  outline: 'none',
-                  fontSize: '15px',
-                  color: 'var(--text-primary)'
-                }}
-              />
-              <div style={{ display: 'flex', gap: '8px' }}>
-                <button 
-                  className="btn btn-primary btn-md"
-                  onClick={() => onSearch(searchTerm)}
-                  style={{ borderRadius: 'var(--radius-sm)' }}
-                >
-                  {t('home.searchBtn', 'Find Specialist')}
-                </button>
-                <button
-                  type="button"
-                  className="btn btn-outline btn-md"
-                  onClick={() => setIsAiModalOpen(true)}
-                  style={{
-                    borderRadius: 'var(--radius-sm)',
-                    display: 'inline-flex',
-                    alignItems: 'center',
-                    gap: '6px',
-                    borderColor: 'var(--forest-600)',
-                    color: 'var(--forest-800)',
-                    fontWeight: 700
-                  }}
-                  title={t('home.askAiAssistant', 'Ask AI Assistant to diagnose issue')}
-                >
-                  <Sparkles size={16} color="var(--forest-700)" />
-                  <span>{t('home.aiAssistant', 'AI Assistant')}</span>
-                </button>
-              </div>
-            </div>
-
-            {/* Quick Search Shortcut Tags */}
-            <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
-              <span style={{ fontSize: '13px', color: 'var(--text-muted)', fontWeight: 600 }}>{t('home.popularLabel', 'Popular:')}</span>
-              {quickPills.map((pill, i) => (
-                <button
-                  key={i}
-                  onClick={() => onSelectCategory(pill.category)}
-                  style={{
-                    border: '1px solid var(--border-light)',
-                    borderRadius: 'var(--radius-full)',
-                    padding: '4px 12px',
-                    backgroundColor: 'var(--bg-warm-secondary)',
-                    fontSize: '12.5px',
-                    color: 'var(--text-secondary)',
-                    transition: 'all 150ms ease',
-                    cursor: 'pointer'
-                  }}
-                >
-                  {t(`categories.${pill.labelKey}`, pill.defaultLabel)}
-                </button>
-              ))}
-            </div>
-
-            {/* Core Trust Indicators */}
-            <div className="hero-trust-indicators">
-              <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                <CheckCircle2 size={18} color="var(--forest-700)" />
-                <span style={{ fontSize: '13px', fontWeight: 600, color: 'var(--text-secondary)' }}>
-                  {t('home.upfrontRateCard', 'Upfront Rate Card')}
-                </span>
-              </div>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                <BadgeCheck size={18} color="var(--forest-700)" />
-                <span style={{ fontSize: '13px', fontWeight: 600, color: 'var(--text-secondary)' }}>
-                  {t('home.kycVerified', 'KYC Verified')}
-                </span>
-              </div>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                <Clock size={18} color="var(--forest-700)" />
-                <span style={{ fontSize: '13px', fontWeight: 600, color: 'var(--text-secondary)' }}>
-                  {t('home.warrantyBadgeHero', '30-Day Warranty')}
-                </span>
-              </div>
-            </div>
-
-          </div>
-
-          {/* Right Column: Visual Experience Card */}
-          <div style={{ position: 'relative' }}>
-            <div className="card" style={{
-              padding: '24px',
-              borderRadius: 'var(--radius-xl)',
-              boxShadow: 'var(--shadow-lg)',
-              backgroundColor: '#FFFFFF',
-              position: 'relative',
-              overflow: 'hidden'
-            }}>
-              
-              {/* Card Header */}
-              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '20px' }}>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                  <div style={{
-                    width: '10px',
-                    height: '10px',
-                    borderRadius: '50%',
-                    backgroundColor: '#10B981'
-                  }} />
-                  <span style={{ fontSize: '13px', fontWeight: 700, color: 'var(--forest-800)' }}>
-                    {t('home.specialistsAvailable', 'Verified Specialists Available')}
-                  </span>
-                </div>
-                <span className="badge badge-forest">
-                  {t('home.trustRatingBadge', '⭐ 4.95 / 5 Trust Rating')}
-                </span>
-              </div>
-
-              {/* Verified Provider Showcase or Neutral Illustration */}
-              {topProvider ? (
-                <div style={{
-                  backgroundColor: 'var(--forest-50)',
-                  borderRadius: 'var(--radius-md)',
-                  padding: '16px',
-                  border: '1px solid var(--forest-100)',
-                  marginBottom: '20px'
-                }}>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '14px' }}>
-                    <InitialsAvatar name={topProvider.name} avatarUrl={topProvider.profilePhoto || topProvider.avatar} size={56} />
-                    <div>
-                      <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-                        <span style={{ fontWeight: 700, fontSize: '16px' }}>{topProvider.name}</span>
-                        <ShieldCheck size={16} color="var(--forest-700)" />
-                      </div>
-                      <div style={{ fontSize: '13px', color: 'var(--text-secondary)' }}>
-                        {topProvider.specialty || t('home.certifiedSpecialist', 'Certified Specialist')} · {topProvider.city}
-                      </div>
-                      <div style={{ display: 'flex', gap: '8px', marginTop: '4px' }}>
-                        <span className="badge badge-forest" style={{ fontSize: '11px', padding: '1px 6px' }}>
-                          ★ {topProvider.ratingAvg ? Number(topProvider.ratingAvg).toFixed(1) : '5.0'} {t('home.ratingLabel', 'Rating')}
-                        </span>
-                        <span style={{ fontSize: '11px', color: 'var(--text-muted)' }}>
-                          {topProvider.jobsDone || 42} {t('home.jobsCompleted', '+ jobs completed')}
-                        </span>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              ) : (
-                <div style={{
-                  position: 'relative',
-                  height: '130px',
-                  borderRadius: 'var(--radius-md)',
-                  overflow: 'hidden',
-                  marginBottom: '20px',
-                  backgroundColor: 'var(--forest-50)'
-                }}>
-                  <img 
-                    src="https://images.unsplash.com/photo-1621905251189-08b45d6a269e?auto=format&fit=crop&w=600&q=80" 
-                    alt="Certified Trade Specialists"
-                    style={{ width: '100%', height: '100%', objectFit: 'cover' }}
-                  />
-                  <div style={{
-                    position: 'absolute',
-                    inset: 0,
-                    background: 'linear-gradient(to top, rgba(19, 39, 31, 0.85) 0%, rgba(19, 39, 31, 0.2) 100%)',
-                    display: 'flex',
-                    flexDirection: 'column',
-                    justifyContent: 'flex-end',
-                    padding: '12px 14px'
-                  }}>
-                    <h4 style={{ fontSize: '14px', fontWeight: 700, color: '#FFFFFF', margin: 0 }}>
-                      {t('home.tradeSpecialists', 'Certified Trade Specialists')}
-                    </h4>
-                    <p style={{ fontSize: '12px', color: '#E8F0EA', margin: '2px 0 0 0' }}>
-                      {t('home.tradeCategoriesSub', 'Air Conditioning, Plumbing, Electrical & Home Care')}
-                    </p>
-                  </div>
-                </div>
-              )}
-
-              {/* Transparent Rate Card Preview */}
-              <div style={{
+            {/* Clean Search Box with Champagne Gold Search CTA */}
+            <form
+              onSubmit={handleSubmitSearch}
+              style={{
                 backgroundColor: '#FFFFFF',
-                borderRadius: 'var(--radius-md)',
-                border: '1px solid var(--border-light)',
-                padding: '16px',
-                marginBottom: '20px'
-              }}>
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '12px' }}>
-                  <span style={{ fontSize: '13px', fontWeight: 700, color: 'var(--text-primary)' }}>
-                    {t('home.transparentRateTitle', 'Transparent Standard Rate Card')}
-                  </span>
-                  <span className="badge badge-forest" style={{ fontSize: '11px' }}>
-                    {t('home.fixedStandard', 'Fixed Standard')}
-                  </span>
-                </div>
-
-                <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', fontSize: '13px' }}>
-                  <div style={{ display: 'flex', justifyContent: 'space-between', color: 'var(--text-secondary)' }}>
-                    <span>{t('home.inspectionRepair', 'Standard Inspection & Repair')}</span>
-                    <span style={{ fontWeight: 600, color: 'var(--text-primary)' }}>{t('home.startingFrom299', 'Starting ₹299')}</span>
-                  </div>
-                  <div style={{ display: 'flex', justifyContent: 'space-between', color: 'var(--text-secondary)' }}>
-                    <span>{t('home.doorstepEvaluation', 'Doorstep Visit & Evaluation')}</span>
-                    <span style={{ color: 'var(--forest-700)', fontWeight: 600 }}>{t('home.includedFree', 'Included (₹0)')}</span>
-                  </div>
-                  <div style={{ display: 'flex', justifyContent: 'space-between', color: 'var(--text-secondary)' }}>
-                    <span>{t('home.workmanshipWarranty', '30-Day Workmanship Warranty')}</span>
-                    <span style={{ color: 'var(--forest-700)', fontWeight: 600 }}>{t('home.includedFree', 'Included (₹0)')}</span>
-                  </div>
-                </div>
+                border: '1.5px solid var(--border-light)',
+                borderRadius: '14px',
+                padding: '6px 6px 6px 16px',
+                boxShadow: '0 10px 28px rgba(13, 32, 53, 0.08)',
+                display: 'flex',
+                alignItems: 'center',
+                gap: '10px',
+                maxWidth: '530px',
+                marginBottom: '14px',
+                flexWrap: 'wrap'
+              }}
+            >
+              <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flex: 1, minWidth: '180px' }}>
+                <Search size={19} color="var(--text-muted)" style={{ flexShrink: 0 }} />
+                <input
+                  type="text"
+                  className="fn-bare-input"
+                  placeholder={t('home.searchPlaceholder', 'What service do you need?')}
+                  value={searchTerm}
+                  onChange={(e) => setSearchTerm(e.target.value)}
+                  style={{
+                    flex: 1,
+                    fontSize: '14.5px',
+                    color: 'var(--navy-900)',
+                    padding: '6px 0'
+                  }}
+                />
               </div>
-
-              {/* Primary Call to Action on Card */}
-              <button 
-                className="btn btn-primary"
-                onClick={() => onOpenBookingModal()}
+              <button
+                type="submit"
+                className="btn btn-gold"
                 style={{
-                  width: '100%',
-                  padding: '12px',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  gap: '8px',
-                  fontWeight: 700
+                  borderRadius: '10px',
+                  padding: '11px 24px',
+                  fontSize: '14px'
                 }}
               >
-                <span>{t('home.bookVerifiedSpecialist', 'Book a Verified Specialist')}</span>
-                <ArrowRight size={16} />
+                {t('home.searchBtn', 'Search')}
               </button>
+            </form>
 
+            {/* AI Service Helper Trigger */}
+            <div>
+              <button
+                type="button"
+                onClick={() => setIsAiModalOpen(true)}
+                style={{
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '6px',
+                  padding: '7px 14px',
+                  borderRadius: 'var(--radius-full)',
+                  backgroundColor: 'rgba(255, 255, 255, 0.9)',
+                  border: '1px solid var(--border-light)',
+                  color: 'var(--navy-800)',
+                  fontSize: '12.5px',
+                  fontWeight: 700,
+                  cursor: 'pointer'
+                }}
+              >
+                <Sparkles size={14} color="#D5A34D" />
+                <span>{t('home.aiAssistant', 'Not sure what is wrong? Ask Service Helper')}</span>
+              </button>
+            </div>
+          </div>
+
+          {/* Right Column: Hero Technician Card + 4 Floating Side Service Cards */}
+          <div style={{
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            gap: '16px',
+            flexWrap: 'wrap',
+            position: 'relative'
+          }}>
+            {/* Technician + Home Protection Card */}
+            <div style={{
+              position: 'relative',
+              width: '260px',
+              height: '290px',
+              borderRadius: '28px',
+              overflow: 'hidden',
+              backgroundColor: 'var(--navy-800)',
+              border: '3px solid #FFFFFF',
+              boxShadow: '0 22px 44px rgba(13, 32, 53, 0.16)',
+              flexShrink: 0
+            }}>
+              {!imgError ? (
+                <img
+                  src="https://images.unsplash.com/photo-1621905251189-08b45d6a269e?auto=format&fit=crop&w=640&q=85"
+                  alt={t('home.tradeSpecialists', 'Certified FixNear Technician')}
+                  onError={() => setImgError(true)}
+                  style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+                />
+              ) : (
+                <div style={{
+                  width: '100%',
+                  height: '100%',
+                  display: 'flex',
+                  flexDirection: 'column',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  background: 'linear-gradient(155deg, #0D2035 0%, #1D3E63 100%)',
+                  color: '#F7F3EA',
+                  gap: '12px'
+                }}>
+                  <Wrench size={56} color="#D5A34D" />
+                </div>
+              )}
+              <div style={{
+                position: 'absolute',
+                inset: 0,
+                background: 'linear-gradient(to top, rgba(13, 32, 53, 0.88) 0%, rgba(13, 32, 53, 0.1) 55%, transparent 100%)',
+                display: 'flex',
+                flexDirection: 'column',
+                justifyContent: 'flex-end',
+                padding: '16px'
+              }}>
+                <div style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', marginBottom: '4px' }}>
+                  <ShieldCheck size={16} color="#D5A34D" />
+                  <span style={{ fontSize: '12px', fontWeight: 700, color: '#E2B86B' }}>
+                    {t('common.verifiedBadge', 'FixNear Verified')}
+                  </span>
+                </div>
+                <div style={{ fontSize: '14px', fontWeight: 700, color: '#FFFFFF' }}>
+                  {t('home.tradeSpecialists', 'Background-Checked Pros')}
+                </div>
+              </div>
+            </div>
+
+            {/* 4 Stacked Floating Category Cards */}
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', minWidth: '170px', flex: '1 1 170px', maxWidth: '200px' }}>
+              {quickSideTiles.map((tile) => {
+                const IconComp = tile.icon;
+                return (
+                  <button
+                    key={tile.id}
+                    type="button"
+                    onClick={() => onSelectCategory && onSelectCategory(tile.category)}
+                    className={tile.anim}
+                    style={{
+                      animationDelay: tile.delay,
+                      display: 'flex',
+                      alignItems: 'center',
+                      gap: '12px',
+                      padding: '10px 14px',
+                      borderRadius: '14px',
+                      backgroundColor: '#FFFFFF',
+                      border: '1px solid var(--border-light)',
+                      boxShadow: '0 6px 18px rgba(13, 32, 53, 0.08)',
+                      cursor: 'pointer',
+                      textAlign: 'left',
+                      width: '100%'
+                    }}
+                  >
+                    <div style={{
+                      width: '36px',
+                      height: '36px',
+                      borderRadius: '10px',
+                      backgroundColor: tile.iconBg,
+                      color: tile.iconColor,
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      flexShrink: 0
+                    }}>
+                      <IconComp size={18} />
+                    </div>
+                    <span style={{ fontSize: '13.5px', fontWeight: 700, color: 'var(--navy-900)' }}>
+                      {tile.label}
+                    </span>
+                  </button>
+                );
+              })}
             </div>
           </div>
 
         </div>
+
+        {/* Bottom 4 Trust Highlight Cards */}
+        <div style={{
+          display: 'grid',
+          gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))',
+          gap: '14px'
+        }}>
+          {trustHighlights.map((item, idx) => {
+            const IconComp = item.icon;
+            return (
+              <div
+                key={idx}
+                style={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: '12px',
+                  padding: '12px 16px',
+                  borderRadius: '14px',
+                  backgroundColor: 'rgba(255, 255, 255, 0.92)',
+                  border: '1px solid var(--border-light)',
+                  boxShadow: '0 4px 12px rgba(13, 32, 53, 0.05)',
+                  fontSize: '13px',
+                  fontWeight: 700,
+                  color: 'var(--navy-900)'
+                }}
+              >
+                <div style={{
+                  width: '34px',
+                  height: '34px',
+                  borderRadius: '9px',
+                  backgroundColor: 'var(--soft-blue)',
+                  color: 'var(--navy-800)',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  flexShrink: 0
+                }}>
+                  <IconComp size={17} />
+                </div>
+                <span>{item.label}</span>
+              </div>
+            );
+          })}
+        </div>
       </div>
 
-      {/* FixNear AI Diagnostic Assistant Modal */}
+      {/* Smooth Curved Wave Divider */}
+      <div style={{
+        position: 'absolute',
+        bottom: -1,
+        left: 0,
+        right: 0,
+        lineHeight: 0,
+        pointerEvents: 'none',
+        zIndex: 1
+      }}>
+        <svg viewBox="0 0 1440 72" preserveAspectRatio="none" style={{ width: '100%', height: '52px', display: 'block' }}>
+          <path
+            d="M0,44 C320,8 620,66 960,40 C1180,22 1340,12 1440,30 L1440,72 L0,72 Z"
+            fill="rgba(255, 255, 255, 0.92)"
+          />
+        </svg>
+      </div>
+
+      {/* Service Helper AI Modal */}
       <AiServiceAssistantModal
         isOpen={isAiModalOpen}
         onClose={() => setIsAiModalOpen(false)}

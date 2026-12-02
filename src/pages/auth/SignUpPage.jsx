@@ -4,15 +4,15 @@ import { useAuth } from '../../context/AuthContext';
 import { useToast } from '../../context/ToastContext';
 import { useLanguage } from '../../context/LanguageContext';
 import BrandLogo from '../../components/common/BrandLogo';
-import { 
-  ShieldCheck, 
-  Mail, 
-  Lock, 
-  User, 
-  Phone, 
-  MapPin, 
-  Briefcase, 
-  ArrowRight, 
+import {
+  Mail,
+  Lock,
+  User,
+  Phone,
+  MapPin,
+  Briefcase,
+  ArrowRight,
+  ArrowLeft,
   AlertCircle,
   Eye,
   EyeOff,
@@ -144,20 +144,36 @@ export default function SignUpPage() {
         boxShadow: 'var(--shadow-lg)',
         border: '1px solid var(--border-light)'
       }}>
-        {/* Language Selector Bar */}
+        {/* Top Bar + Language Selector */}
         <div style={{
           display: 'flex',
-          justifyContent: 'center',
+          justifyContent: 'space-between',
           alignItems: 'center',
           gap: '8px',
           marginBottom: '20px',
-          paddingBottom: '16px',
-          borderBottom: '1px solid var(--border-light)'
+          paddingBottom: '14px',
+          borderBottom: '1px solid var(--border-light)',
+          flexWrap: 'wrap'
         }}>
-          <Globe size={15} color="var(--forest-700)" />
-          <div style={{ display: 'flex', gap: '6px' }}>
+          <Link
+            to="/"
+            style={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: '5px',
+              fontSize: '12.5px',
+              fontWeight: 600,
+              color: 'var(--text-secondary)',
+              textDecoration: 'none'
+            }}
+          >
+            <ArrowLeft size={14} />
+            <span>{t('portal.backToSelection', 'Portals')}</span>
+          </Link>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
+            <Globe size={14} color="var(--forest-700)" />
             {[
-              { code: 'en', label: 'English' },
+              { code: 'en', label: 'EN' },
               { code: 'hi', label: 'हिन्दी' },
               { code: 'mr', label: 'मराठी' },
             ].map((item) => (
@@ -166,13 +182,14 @@ export default function SignUpPage() {
                 type="button"
                 onClick={() => changeLanguage(item.code)}
                 style={{
-                  padding: '4px 10px',
+                  padding: '4px 9px',
                   borderRadius: 'var(--radius-full)',
-                  fontSize: '12px',
+                  fontSize: '11.5px',
                   fontWeight: lang === item.code ? 700 : 500,
                   backgroundColor: lang === item.code ? 'var(--forest-700)' : 'var(--forest-50)',
                   color: lang === item.code ? '#FFFFFF' : 'var(--forest-800)',
-                  transition: 'var(--transition-fast)'
+                  transition: 'var(--transition-fast)',
+                  minHeight: '30px'
                 }}
               >
                 {item.label}
@@ -432,7 +449,7 @@ export default function SignUpPage() {
           <button
             type="submit"
             disabled={submitting}
-            className="btn btn-primary"
+            className="btn btn-gold"
             style={{
               width: '100%',
               height: '48px',
@@ -453,8 +470,13 @@ export default function SignUpPage() {
         {/* Existing account footer */}
         <div style={{ textAlign: 'center', marginTop: '20px', fontSize: '13.5px', color: 'var(--text-secondary)' }}>
           {t('auth.alreadyAccount', 'Already have an account?')}{' '}
-          <Link to="/login" style={{ color: 'var(--forest-700)', fontWeight: 700, textDecoration: 'underline' }}>
-            {t('nav.login', 'Log In')}
+          <Link
+            to={desiredRole === 'provider' ? '/provider/login' : '/login'}
+            style={{ color: 'var(--forest-700)', fontWeight: 700, textDecoration: 'underline' }}
+          >
+            {desiredRole === 'provider'
+              ? t('providerAuth.signInPartner', 'Partner Desk Sign In')
+              : t('nav.login', 'Log In')}
           </Link>
         </div>
       </div>

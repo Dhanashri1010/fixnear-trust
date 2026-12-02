@@ -53,7 +53,7 @@ export default function ProviderDashboardPage() {
   const [searchParams, setSearchParams] = useSearchParams();
   const { currentUser, userProfile, logOut } = useAuth();
   const { showToast } = useToast();
-  const { t, formatCurrency, formatDate, formatTime } = useLanguage();
+  const { t, lang, changeLanguage, formatCurrency, formatDate, formatTime } = useLanguage();
 
   const [provider, setProvider] = useState(null);
   const [earnings, setEarnings] = useState({ today: 0, week: 0, month: 0, lifetime: 0, totalJobs: 0 });
@@ -242,8 +242,7 @@ export default function ProviderDashboardPage() {
       setDeleteSuccess(true);
       showToast(t('common.successGeneral', 'Account successfully deleted.'), 'success');
       setTimeout(async () => {
-        await logOut();
-        navigate('/login');
+        await logOut('/');
       }, 1500);
     } catch (err) {
       setDeleteError(err.message || t('common.errorGeneral', 'Failed to delete account.'));
@@ -546,15 +545,112 @@ export default function ProviderDashboardPage() {
     );
   }
 
+  const partnerNavItems = [
+    { id: 'active-jobs', label: t('providerDashboard.tabActiveJobs', 'Active Jobs'), icon: Briefcase, count: activeJobs.length },
+    { id: 'history', label: t('providerDashboard.tabHistory', 'My Jobs History'), icon: CheckCircle2, count: completedJobs.length },
+    { id: 'earnings', label: t('providerDashboard.tabEarnings', 'Earnings'), icon: DollarSign },
+    { id: 'profile', label: t('providerDashboard.tabCredentials', 'Profile & Documents'), icon: Award },
+    { id: 'reviews', label: t('providerDashboard.tabReviews', 'Ratings & Reviews'), icon: Star, count: reviews.length },
+    { id: 'notifications', label: t('notifications.title', 'Notifications'), icon: Bell, count: notifications.filter((n) => !n.isRead).length || undefined },
+    { id: 'settings', label: t('admin.navSettings', 'Settings'), icon: SettingsIcon },
+  ];
+
   return (
-    <div style={{ backgroundColor: 'transparent', minHeight: '85vh', padding: '32px 16px 80px 16px' }}>
-      <div className="container" style={{ maxWidth: '1040px' }}>
+    <div className="fn-portal-shell">
+      {/* Left Midnight Navy Partner Sidebar */}
+      <aside className="fn-portal-sidebar">
+        <div>
+          <div style={{ marginBottom: '20px', paddingBottom: '16px', borderBottom: '1px solid rgba(220, 230, 239, 0.14)' }}>
+            <BrandLogo to="/provider/dashboard" size="sm" variant="dark" showTagline={false} />
+            <div style={{ fontSize: '11.5px', fontWeight: 700, color: '#E2B86B', marginTop: '8px', letterSpacing: '0.04em', textTransform: 'uppercase' }}>
+              {t('providerDashboard.partnerDesk', 'Partner Portal')}
+            </div>
+          </div>
+
+          <nav className="fn-portal-nav-list">
+            {partnerNavItems.map((item) => {
+              const NavIcon = item.icon;
+              const isActive = activeTab === item.id;
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={() => handleTabChange(item.id)}
+                  className={`fn-portal-nav-btn ${isActive ? 'active' : ''}`}
+                >
+                  <span style={{ display: 'inline-flex', alignItems: 'center', gap: '10px' }}>
+                    <NavIcon size={16} />
+                    <span>{item.label}</span>
+                  </span>
+                  {item.count !== undefined && (
+                    <span style={{
+                      fontSize: '11px',
+                      fontWeight: 800,
+                      padding: '2px 8px',
+                      borderRadius: '9999px',
+                      backgroundColor: isActive ? '#0D2035' : 'rgba(213, 163, 77, 0.18)',
+                      color: isActive ? '#F7F3EA' : '#E2B86B'
+                    }}>
+                      {item.count}
+                    </span>
+                  )}
+                </button>
+              );
+            })}
+
+            <Link
+              to="/provider/test"
+              className="fn-portal-nav-btn"
+            >
+              <span style={{ display: 'inline-flex', alignItems: 'center', gap: '10px' }}>
+                <FileCheck size={16} />
+                <span>{t('providerDashboard.skillCertified', 'Skill Test')}</span>
+              </span>
+              <ArrowRight size={14} />
+            </Link>
+          </nav>
+        </div>
+
+        {/* Bottom Language & Logout */}
+        <div style={{ marginTop: '24px', paddingTop: '16px', borderTop: '1px solid rgba(220, 230, 239, 0.14)', display: 'flex', flexDirection: 'column', gap: '10px' }}>
+          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '6px', backgroundColor: 'rgba(255, 255, 255, 0.08)', padding: '6px 10px', borderRadius: '10px' }}>
+            <Globe size={14} color="#D5A34D" />
+            <select
+              className="fn-nav-lang-select"
+              value={lang}
+              onChange={(e) => changeLanguage(e.target.value)}
+              style={{ flex: 1 }}
+              aria-label="Select Language"
+            >
+              <option value="en" style={{ color: '#0D2035', backgroundColor: '#FFFFFF' }}>EN</option>
+              <option value="hi" style={{ color: '#0D2035', backgroundColor: '#FFFFFF' }}>HI (हिंदी)</option>
+              <option value="mr" style={{ color: '#0D2035', backgroundColor: '#FFFFFF' }}>MR (मराठी)</option>
+            </select>
+          </div>
+
+          <button
+            type="button"
+            onClick={() => logOut('/')}
+            className="fn-portal-nav-btn"
+            style={{ color: '#FCA5A5', backgroundColor: 'rgba(220, 38, 38, 0.14)', border: '1px solid rgba(252, 165, 165, 0.25)' }}
+          >
+            <span style={{ display: 'inline-flex', alignItems: 'center', gap: '10px' }}>
+              <LogOut size={16} />
+              <span>{t('providerDashboard.signOut', 'Sign Out')}</span>
+            </span>
+          </button>
+        </div>
+      </aside>
+
+      {/* Main Partner Workspace */}
+      <div className="fn-portal-main">
+      <div style={{ maxWidth: '1080px', margin: '0 auto' }}>
         
-        {/* Top Header Card */}
+        {/* Top Greeting & Availability Header */}
         <div style={{
           backgroundColor: '#FFFFFF',
           borderRadius: 'var(--radius-xl)',
-          padding: '24px 28px',
+          padding: '20px 24px',
           boxShadow: 'var(--shadow-sm)',
           border: '1.5px solid var(--border-light)',
           marginBottom: '20px',
@@ -564,31 +660,27 @@ export default function ProviderDashboardPage() {
           flexWrap: 'wrap',
           gap: '16px'
         }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '16px', flexWrap: 'wrap' }}>
-            <BrandLogo to="/provider/dashboard" size="md" showTagline={false} />
-            <div style={{ width: '1px', height: '38px', backgroundColor: 'var(--border-light)' }} className="nav-desktop-links" />
-            <div>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
-                <h1 style={{ fontSize: '22px', fontWeight: 800, color: 'var(--forest-900)' }}>
-                  {providerName}
-                </h1>
-                <span className={`badge ${providerStatus === 'approved' ? 'badge-forest' : providerStatus === 'waiting_for_approval' ? 'badge-yellow' : 'badge-slate'}`} style={{ fontSize: '11px' }}>
-                  {providerStatus === 'approved' ? t('providerDashboard.verifiedPartner') : providerStatus === 'waiting_for_approval' ? t('providerDashboard.underReview') : providerStatus === 'needs_info' ? t('providerDashboard.moreInfoNeeded') : providerStatus === 'rejected' ? t('providerDashboard.kycRejected') : t('providerDashboard.testRequired')}
+          <div>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
+              <h1 style={{ fontSize: '22px', fontWeight: 800, color: 'var(--navy-900)', margin: 0 }}>
+                {providerName}
+              </h1>
+              <span className={`badge ${providerStatus === 'approved' ? 'badge-forest' : providerStatus === 'waiting_for_approval' ? 'badge-yellow' : 'badge-slate'}`} style={{ fontSize: '11px' }}>
+                {providerStatus === 'approved' ? t('providerDashboard.verifiedPartner') : providerStatus === 'waiting_for_approval' ? t('providerDashboard.underReview') : providerStatus === 'needs_info' ? t('providerDashboard.moreInfoNeeded') : providerStatus === 'rejected' ? t('providerDashboard.kycRejected') : t('providerDashboard.testRequired')}
+              </span>
+              {provider?.skills?.some(s => s.passed) && (
+                <span className="badge badge-yellow" style={{ fontSize: '11px', display: 'flex', alignItems: 'center', gap: '4px' }}>
+                  <Award size={12} />
+                  <span>{t('providerDashboard.skillCertified')}</span>
                 </span>
-                {provider?.skills?.some(s => s.passed) && (
-                  <span className="badge badge-forest" style={{ fontSize: '11px', display: 'flex', alignItems: 'center', gap: '4px' }}>
-                    <Award size={12} />
-                    <span>{t('providerDashboard.skillCertified')}</span>
-                  </span>
-                )}
-              </div>
-              <div style={{ fontSize: '13px', color: 'var(--text-secondary)', marginTop: '2px' }}>
-                {t('providerDashboard.partnerConsole')} • {t('provider.city')}: <strong>{provider?.city || t('providerDashboard.citywide')}</strong> • {t('providerDashboard.ratingPrefix')} <strong>{'⭐'} {providerRating}</strong> ({providerJobsCount} {t('providerDashboard.jobsCompletedSuffix')})
-              </div>
+              )}
+            </div>
+            <div style={{ fontSize: '13px', color: 'var(--text-secondary)', marginTop: '4px' }}>
+              {t('providerDashboard.partnerConsole')} • {t('provider.city')}: <strong>{provider?.city || t('providerDashboard.citywide')}</strong> • {t('providerDashboard.ratingPrefix')} <strong>{'⭐'} {providerRating}</strong> ({providerJobsCount} {t('providerDashboard.jobsCompletedSuffix')})
             </div>
           </div>
 
-          <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
             {/* Online / Offline Toggle Switch */}
             <div
               onClick={handleToggleOnline}
@@ -598,8 +690,8 @@ export default function ProviderDashboardPage() {
                 gap: '8px',
                 padding: '8px 16px',
                 borderRadius: 'var(--radius-full)',
-                backgroundColor: isOnline ? '#DCFCE7' : '#F3F4F6',
-                border: `1.5px solid ${isOnline ? '#22C55E' : '#D1D5DB'}`,
+                backgroundColor: isOnline ? '#DCFCE7' : 'var(--soft-blue)',
+                border: `1.5px solid ${isOnline ? '#22C55E' : '#B8C8D8'}`,
                 cursor: statusUpdating ? 'not-allowed' : 'pointer',
                 opacity: statusUpdating ? 0.7 : 1,
                 transition: 'all 0.2s ease'
@@ -610,23 +702,77 @@ export default function ProviderDashboardPage() {
                 width: '10px',
                 height: '10px',
                 borderRadius: '50%',
-                backgroundColor: isOnline ? '#16A34A' : '#9CA3AF',
+                backgroundColor: isOnline ? '#16A34A' : '#6C7D90',
                 boxShadow: isOnline ? '0 0 8px #22C55E' : 'none'
               }} />
-              <span style={{ fontSize: '13px', fontWeight: 700, color: isOnline ? '#15803D' : '#4B5563' }}>
+              <span style={{ fontSize: '13px', fontWeight: 700, color: isOnline ? '#15803D' : 'var(--navy-900)' }}>
                 {isOnline ? t('providerDashboard.onlineActive') : t('providerDashboard.offline')}
               </span>
             </div>
 
-            <button 
-              type="button" 
-              onClick={logOut} 
-              className="btn btn-outline btn-sm"
-              style={{ color: '#DC2626', borderColor: '#FCA5A5' }}
+            <button
+              type="button"
+              onClick={() => handleTabChange('notifications')}
+              style={{
+                width: '38px',
+                height: '38px',
+                borderRadius: '50%',
+                border: '1px solid var(--border-light)',
+                backgroundColor: 'var(--soft-blue)',
+                color: 'var(--navy-800)',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                cursor: 'pointer'
+              }}
+              title={t('notifications.title', 'Notifications')}
+              aria-label={t('notifications.title', 'Notifications')}
             >
-              <LogOut size={14} />
-              <span>{t('providerDashboard.signOut')}</span>
+              <Bell size={17} />
             </button>
+          </div>
+        </div>
+
+        {/* 4 Partner KPI Summary Cards */}
+        <div className="fn-portal-kpi-grid">
+          <div className="card" style={{ padding: '18px 20px', backgroundColor: '#FFFFFF', display: 'flex', alignItems: 'center', gap: '14px' }}>
+            <div style={{ width: '44px', height: '44px', borderRadius: '12px', backgroundColor: 'var(--gold-100)', color: '#8B601B', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+              <Briefcase size={20} />
+            </div>
+            <div>
+              <div style={{ fontSize: '22px', fontWeight: 800, color: 'var(--navy-900)', lineHeight: 1.1 }}>{activeJobs.length}</div>
+              <div style={{ fontSize: '12px', color: 'var(--text-secondary)', fontWeight: 600 }}>{t('providerDashboard.tabActiveJobs', 'Active Jobs')}</div>
+            </div>
+          </div>
+
+          <div className="card" style={{ padding: '18px 20px', backgroundColor: '#FFFFFF', display: 'flex', alignItems: 'center', gap: '14px' }}>
+            <div style={{ width: '44px', height: '44px', borderRadius: '12px', backgroundColor: 'var(--soft-blue)', color: 'var(--navy-800)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+              <CheckCircle2 size={20} />
+            </div>
+            <div>
+              <div style={{ fontSize: '22px', fontWeight: 800, color: 'var(--navy-900)', lineHeight: 1.1 }}>{completedJobs.length}</div>
+              <div style={{ fontSize: '12px', color: 'var(--text-secondary)', fontWeight: 600 }}>{t('providerDashboard.tabHistory', 'Completed')}</div>
+            </div>
+          </div>
+
+          <div className="card" style={{ padding: '18px 20px', backgroundColor: '#FFFFFF', display: 'flex', alignItems: 'center', gap: '14px' }}>
+            <div style={{ width: '44px', height: '44px', borderRadius: '12px', backgroundColor: 'var(--gold-100)', color: '#8B601B', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+              <DollarSign size={20} />
+            </div>
+            <div>
+              <div style={{ fontSize: '22px', fontWeight: 800, color: 'var(--navy-900)', lineHeight: 1.1 }}>₹{(earnings?.lifetime || provider?.earningsLifetime || 0).toLocaleString()}</div>
+              <div style={{ fontSize: '12px', color: 'var(--text-secondary)', fontWeight: 600 }}>{t('providerDashboard.lifetimeNet', 'Total Earnings')}</div>
+            </div>
+          </div>
+
+          <div className="card" style={{ padding: '18px 20px', backgroundColor: '#FFFFFF', display: 'flex', alignItems: 'center', gap: '14px' }}>
+            <div style={{ width: '44px', height: '44px', borderRadius: '12px', backgroundColor: 'var(--soft-blue)', color: 'var(--navy-800)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+              <Star size={20} />
+            </div>
+            <div>
+              <div style={{ fontSize: '22px', fontWeight: 800, color: 'var(--navy-900)', lineHeight: 1.1 }}>{providerRating}</div>
+              <div style={{ fontSize: '12px', color: 'var(--text-secondary)', fontWeight: 600 }}>{t('providerDashboard.tabReviews', 'Trust Rating')}</div>
+            </div>
           </div>
         </div>
 
@@ -828,8 +974,8 @@ export default function ProviderDashboardPage() {
                     type="button"
                     disabled={actionInProgress}
                     onClick={() => handleAcceptJob(incomingOffer.bookingId)}
-                    className="btn btn-primary"
-                    style={{ backgroundColor: '#16A34A', padding: '10px 20px', fontWeight: 800 }}
+                    className="btn btn-gold"
+                    style={{ padding: '10px 22px', fontWeight: 800 }}
                   >
                     <Check size={16} />
                     <span>{t('providerDashboard.acceptJobBtn')}</span>
@@ -850,155 +996,7 @@ export default function ProviderDashboardPage() {
           </div>
         )}
 
-        {/* Dashboard Navigation Tabs */}
-        <div style={{
-          display: 'flex',
-          gap: '8px',
-          borderBottom: '1.5px solid var(--border-light)',
-          marginBottom: '24px',
-          overflowX: 'auto',
-          paddingBottom: '2px'
-        }}>
-          <button
-            type="button"
-            onClick={() => handleTabChange('active-jobs')}
-            style={{
-              padding: '12px 20px',
-              fontSize: '14px',
-              fontWeight: 700,
-              color: activeTab === 'active-jobs' ? 'var(--forest-800)' : 'var(--text-muted)',
-              borderBottom: activeTab === 'active-jobs' ? '3px solid var(--forest-700)' : '3px solid transparent',
-              backgroundColor: 'transparent',
-              display: 'flex',
-              alignItems: 'center',
-              gap: '8px',
-              cursor: 'pointer'
-            }}
-          >
-            <Briefcase size={16} />
-            <span>{t('providerDashboard.tabActiveJobs')} ({activeJobs.length})</span>
-          </button>
-
-          <button
-            type="button"
-            onClick={() => handleTabChange('history')}
-            style={{
-              padding: '12px 20px',
-              fontSize: '14px',
-              fontWeight: 700,
-              color: activeTab === 'history' ? 'var(--forest-800)' : 'var(--text-muted)',
-              borderBottom: activeTab === 'history' ? '3px solid var(--forest-700)' : '3px solid transparent',
-              backgroundColor: 'transparent',
-              display: 'flex',
-              alignItems: 'center',
-              gap: '8px',
-              cursor: 'pointer'
-            }}
-          >
-            <CheckCircle2 size={16} />
-            <span>{t('providerDashboard.tabHistory')} ({completedJobs.length})</span>
-          </button>
-
-          <button
-            type="button"
-            onClick={() => handleTabChange('earnings')}
-            style={{
-              padding: '12px 20px',
-              fontSize: '14px',
-              fontWeight: 700,
-              color: activeTab === 'earnings' ? 'var(--forest-800)' : 'var(--text-muted)',
-              borderBottom: activeTab === 'earnings' ? '3px solid var(--forest-700)' : '3px solid transparent',
-              backgroundColor: 'transparent',
-              display: 'flex',
-              alignItems: 'center',
-              gap: '8px',
-              cursor: 'pointer'
-            }}
-          >
-            <DollarSign size={16} />
-            <span>{t('providerDashboard.tabEarnings')}</span>
-          </button>
-
-          <button
-            type="button"
-            onClick={() => handleTabChange('profile')}
-            style={{
-              padding: '12px 20px',
-              fontSize: '14px',
-              fontWeight: 700,
-              color: activeTab === 'profile' ? 'var(--forest-800)' : 'var(--text-muted)',
-              borderBottom: activeTab === 'profile' ? '3px solid var(--forest-700)' : '3px solid transparent',
-              backgroundColor: 'transparent',
-              display: 'flex',
-              alignItems: 'center',
-              gap: '8px',
-              cursor: 'pointer'
-            }}
-          >
-            <Award size={16} />
-            <span>{t('providerDashboard.tabCredentials')}</span>
-          </button>
-
-          <button
-            type="button"
-            onClick={() => handleTabChange('reviews')}
-            style={{
-              padding: '12px 20px',
-              fontSize: '14px',
-              fontWeight: 700,
-              color: activeTab === 'reviews' ? 'var(--forest-800)' : 'var(--text-muted)',
-              borderBottom: activeTab === 'reviews' ? '3px solid var(--forest-700)' : '3px solid transparent',
-              backgroundColor: 'transparent',
-              display: 'flex',
-              alignItems: 'center',
-              gap: '8px',
-              cursor: 'pointer'
-            }}
-          >
-            <Star size={16} />
-            <span>{t('providerDashboard.tabReviews', 'Ratings & Reviews')} ({reviews.length})</span>
-          </button>
-
-          <button
-            type="button"
-            onClick={() => handleTabChange('notifications')}
-            style={{
-              padding: '12px 20px',
-              fontSize: '14px',
-              fontWeight: 700,
-              color: activeTab === 'notifications' ? 'var(--forest-800)' : 'var(--text-muted)',
-              borderBottom: activeTab === 'notifications' ? '3px solid var(--forest-700)' : '3px solid transparent',
-              backgroundColor: 'transparent',
-              display: 'flex',
-              alignItems: 'center',
-              gap: '8px',
-              cursor: 'pointer'
-            }}
-          >
-            <Bell size={16} />
-            <span>{t('notifications.title', 'Notifications')}</span>
-          </button>
-
-          <button
-            type="button"
-            onClick={() => handleTabChange('settings')}
-            style={{
-              padding: '12px 20px',
-              fontSize: '14px',
-              fontWeight: 700,
-              color: activeTab === 'settings' ? 'var(--forest-800)' : 'var(--text-muted)',
-              borderBottom: activeTab === 'settings' ? '3px solid var(--forest-700)' : '3px solid transparent',
-              backgroundColor: 'transparent',
-              display: 'flex',
-              alignItems: 'center',
-              gap: '8px',
-              cursor: 'pointer'
-            }}
-          >
-            <SettingsIcon size={16} />
-            <span>{t('admin.navSettings', 'Settings')}</span>
-          </button>
-        </div>
+        {/* Tab Bar synced in sidebar on desktop (hidden here on desktop) */}
 
         {/* TAB 1: ACTIVE JOBS PIPELINE */}
         {activeTab === 'active-jobs' && (
@@ -1897,11 +1895,11 @@ export default function ProviderDashboardPage() {
                 <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '6px' }}>
                   <Download size={18} color="var(--forest-700)" />
                   <label style={{ fontSize: '14px', fontWeight: 700, color: 'var(--forest-900)' }}>
-                    {t('userActions.downloadTitle', 'Data & Privacy Export (GDPR / DPDP)')}
+                    {t('userActions.downloadTitle', 'Download My Account Data')}
                   </label>
                 </div>
                 <p style={{ fontSize: '12.5px', color: 'var(--text-secondary)', marginBottom: '12px' }}>
-                  {t('userActions.downloadDesc', 'Request a complete JSON archive of your personal profile, booking history, submitted reviews, and support tickets.')}
+                  {t('userActions.downloadDesc', 'Download a copy of your profile details, booking history, reviews, and support messages.')}
                 </p>
                 <button
                   type="button"
@@ -1911,7 +1909,7 @@ export default function ProviderDashboardPage() {
                   style={{ fontSize: '13px', display: 'inline-flex', alignItems: 'center', gap: '8px', padding: '8px 16px' }}
                 >
                   <Download size={15} />
-                  <span>{downloadingData ? t('common.loading', 'Generating Export...') : t('userActions.downloadBtn', 'Download JSON Data Export')}</span>
+                  <span>{downloadingData ? t('common.loading', 'Preparing Download...') : t('userActions.downloadBtn', 'Download My Data File')}</span>
                 </button>
               </div>
 
@@ -1941,8 +1939,7 @@ export default function ProviderDashboardPage() {
                   type="button"
                   onClick={async () => {
                     if (window.confirm(t('auth.loginSubtitle', 'Are you sure you want to sign out?'))) {
-                      await logOut();
-                      navigate('/login');
+                      await logOut('/');
                     }
                   }}
                   style={{
@@ -2247,6 +2244,7 @@ export default function ProviderDashboardPage() {
           </div>
         )}
 
+      </div>
       </div>
     </div>
   );

@@ -488,7 +488,7 @@ export default function ServiceCatalogPage() {
                             position: 'absolute',
                             bottom: '12px',
                             right: '12px',
-                            backgroundColor: 'rgba(30, 58, 47, 0.92)',
+                            backgroundColor: 'rgba(20, 45, 73, 0.92)',
                             color: '#FFFFFF',
                             padding: '4px 8px',
                             borderRadius: 'var(--radius-full)',

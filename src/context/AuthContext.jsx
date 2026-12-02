@@ -4,12 +4,14 @@
 // ===================================================================
 
 import React, { createContext, useContext, useState, useEffect } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { authAPI, getSocket } from '../services/api';
 import { setLanguage } from '../i18n/translations';
 
 const AuthContext = createContext(null);
 
 export function AuthProvider({ children }) {
+  const navigate = useNavigate();
   const [currentUser, setCurrentUser] = useState(null);
   const [userProfile, setUserProfile] = useState(null);
   const [providerProfile, setProviderProfile] = useState(null);
@@ -71,11 +73,26 @@ export function AuthProvider({ children }) {
     };
   }, []);
 
-  // Email/Password Sign In
-  const signInWithEmail = async (email, password) => {
+  // Email/Password Sign In (strictly validates returned backend role when expectedRole is given)
+  const signInWithEmail = async (email, password, expectedRole = null) => {
     try {
-      const res = await authAPI.login(email, password);
+      const res = await authAPI.login(email, password, expectedRole);
       if (res.success && res.user) {
+        if (expectedRole && res.user.role !== expectedRole) {
+          await authAPI.logout().catch(() => {});
+          setCurrentUser(null);
+          setUserProfile(null);
+          setProviderProfile(null);
+          setRole('customer');
+          throw new Error(
+            expectedRole === 'admin'
+              ? 'Access denied. Administrator privileges required.'
+              : expectedRole === 'provider'
+              ? 'Access denied. This sign-in is reserved for Service Provider accounts.'
+              : 'Access denied. Please use the portal matching your account role.'
+          );
+        }
+
         setCurrentUser(res.user);
         setUserProfile(res.user);
         setRole(res.user.role || 'customer');
@@ -127,8 +144,8 @@ export function AuthProvider({ children }) {
     }
   };
 
-  // Sign Out
-  const logOut = async () => {
+  // Sign Out and return cleanly to portal selection (/) by default
+  const logOut = async (redirectTo = '/') => {
     try {
       await authAPI.logout();
     } catch (err) {
@@ -138,6 +155,9 @@ export function AuthProvider({ children }) {
       setUserProfile(null);
       setProviderProfile(null);
       setRole('customer');
+      if (typeof redirectTo === 'string' && redirectTo.length > 0) {
+        navigate(redirectTo, { replace: true });
+      }
     }
   };
 

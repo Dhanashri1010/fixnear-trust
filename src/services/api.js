@@ -45,7 +45,8 @@ export const getSocket = () => {
 
 // Auth API
 export const authAPI = {
-  login: (email, password) => api.post('/auth/login', { email, password }),
+  login: (email, password, portalRole) =>
+    api.post('/auth/login', portalRole ? { email, password, portalRole } : { email, password }),
   register: (userData) => api.post('/auth/register', userData),
   logout: () => api.post('/auth/logout'),
   getMe: () => api.get('/auth/me'),

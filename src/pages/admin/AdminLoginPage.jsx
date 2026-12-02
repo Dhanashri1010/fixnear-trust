@@ -1,35 +1,44 @@
 // ===================================================================
 // FixNear Trust - Dedicated Admin Sign-in Portal (/admin/login)
-// Isolated administrative authentication
+// Isolated administrative authentication (accepts admin role only)
 // ===================================================================
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
 import { useToast } from '../../context/ToastContext';
 import { useLanguage } from '../../context/LanguageContext';
-import { Shield, Lock, Mail, ArrowRight, AlertCircle, ArrowLeft } from 'lucide-react';
+import { Shield, Lock, Mail, ArrowRight, AlertCircle, ArrowLeft, Eye, EyeOff } from 'lucide-react';
 import BrandLogo from '../../components/common/BrandLogo';
 
 export default function AdminLoginPage() {
   const navigate = useNavigate();
-  const { signInWithEmail } = useAuth();
+  const { currentUser, role, signInWithEmail } = useAuth();
   const { showToast } = useToast();
-  const { t } = useLanguage();
+  const { t, getErrorMessage } = useLanguage();
 
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [showPassword, setShowPassword] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [errorMessage, setErrorMessage] = useState('');
 
-  const fillDemoAdmin = () => {
-    setEmail('admin@fixnear.com');
-    setPassword('Password@123');
-  };
+  // Redirect authenticated sessions cleanly
+  useEffect(() => {
+    if (currentUser) {
+      if (role === 'admin') {
+        navigate('/admin', { replace: true });
+      } else if (role === 'provider') {
+        navigate('/provider/dashboard', { replace: true });
+      } else {
+        navigate('/', { replace: true });
+      }
+    }
+  }, [currentUser, role, navigate]);
 
   const handleAdminLogin = async (e) => {
     e.preventDefault();
-    if (!email || !password) {
+    if (!email.trim() || !password) {
       setErrorMessage(t('common.errorGeneral', 'Please enter administrative email and password.'));
       return;
     }
@@ -38,15 +47,12 @@ export default function AdminLoginPage() {
     setErrorMessage('');
 
     try {
-      const res = await signInWithEmail(email, password);
-      if (res?.role !== 'admin' && res?.user?.role !== 'admin') {
-        throw new Error('Access denied. Administrator privileges required.');
-      }
+      await signInWithEmail(email.trim().toLowerCase(), password, 'admin');
       showToast(t('admin.sessionVerified', 'Admin session verified. Access granted.'), 'success');
-      navigate('/admin');
+      navigate('/admin', { replace: true });
     } catch (err) {
       console.error(err);
-      const msg = err.message || t('admin.invalidCredentials', 'Invalid administrator credentials.');
+      const msg = getErrorMessage(err, t('admin.invalidCredentials', 'Invalid administrator credentials.'));
       setErrorMessage(msg);
       showToast(msg, 'error');
     } finally {
@@ -61,72 +67,53 @@ export default function AdminLoginPage() {
       alignItems: 'center',
       justifyContent: 'center',
       padding: '40px 16px',
-      backgroundColor: 'transparent'
+      background: 'linear-gradient(160deg, #0D2035 0%, #142D49 100%)'
     }}>
       <div style={{
         width: '100%',
-        maxWidth: '440px',
+        maxWidth: '450px',
         backgroundColor: '#FFFFFF',
         borderRadius: 'var(--radius-xl, 24px)',
-        padding: '36px 32px',
-        border: '1.5px solid var(--border-light, #E6EBE7)',
-        boxShadow: 'var(--shadow-lg, 0 10px 28px rgba(32, 43, 36, 0.08))'
+        overflow: 'hidden',
+        border: '1.5px solid rgba(213, 163, 77, 0.45)',
+        boxShadow: '0 24px 60px rgba(8, 21, 35, 0.45)'
       }}>
-        <div style={{ textAlign: 'center', marginBottom: '22px' }}>
-          <div style={{ display: 'flex', justifyContent: 'center', marginBottom: '14px' }}>
-            <BrandLogo to="/" size="md" showTagline={false} centered />
+        <div style={{
+          background: 'linear-gradient(135deg, #0D2035 0%, #1D3E63 100%)',
+          padding: '28px 28px 24px 28px',
+          textAlign: 'center',
+          borderBottom: '2px solid rgba(213, 163, 77, 0.4)'
+        }}>
+          <div style={{ display: 'flex', justifyContent: 'center', marginBottom: '12px' }}>
+            <BrandLogo to="/" size="md" variant="dark" showTagline={false} centered />
           </div>
           <div style={{ display: 'inline-flex', marginBottom: '8px' }}>
-            <span className="badge badge-forest" style={{ fontSize: '11px', letterSpacing: '0.04em', textTransform: 'uppercase' }}>
+            <span style={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: '6px',
+              padding: '4px 12px',
+              borderRadius: '9999px',
+              backgroundColor: 'rgba(213, 163, 77, 0.16)',
+              border: '1px solid rgba(213, 163, 77, 0.45)',
+              color: '#E2B86B',
+              fontSize: '11px',
+              fontWeight: 700,
+              letterSpacing: '0.04em',
+              textTransform: 'uppercase'
+            }}>
               <Shield size={12} />
               {t('admin.centralOps', 'Central Operations')}
             </span>
           </div>
-          <h1 style={{ fontSize: '21px', fontWeight: 800, color: 'var(--forest-900, #13271F)', letterSpacing: '-0.02em' }}>
+          <h1 style={{ fontSize: '21px', fontWeight: 800, color: '#FFFFFF', letterSpacing: '-0.02em', margin: 0 }}>
             {t('admin.brandTitle', 'FixNear Administrator')}
           </h1>
-          <p style={{ fontSize: '13.5px', color: 'var(--text-secondary, #718078)', marginTop: '4px' }}>
-            {t('admin.staffSignIn', 'Central Operations & Platform Governance')}
+          <p style={{ fontSize: '13px', color: '#DCE6EF', marginTop: '4px', marginBottom: 0 }}>
+            {t('admin.staffSignIn', 'Central Operations & Support Desk')}
           </p>
         </div>
-
-        {/* Demo Admin Auto Fill */}
-        <div style={{
-          backgroundColor: 'var(--forest-50, #F2F7F4)',
-          border: '1px dashed var(--forest-200, #C8DDD0)',
-          borderRadius: 'var(--radius-sm, 10px)',
-          padding: '10px 14px',
-          marginBottom: '20px',
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'space-between',
-          gap: '8px'
-        }}>
-          <div>
-            <div style={{ fontSize: '11px', fontWeight: 700, color: 'var(--forest-800, #1B382C)', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
-              {t('admin.demoAdminTitle', 'Demo Admin Account')}
-            </div>
-            <div style={{ fontSize: '12px', color: 'var(--forest-700, #244A3A)', fontFamily: 'monospace', marginTop: '2px' }}>
-              {t('admin.demoAdminCreds', 'admin@fixnear.com · Password@123')}
-            </div>
-          </div>
-          <button
-            type="button"
-            onClick={fillDemoAdmin}
-            style={{
-              fontSize: '11.5px',
-              fontWeight: 700,
-              color: 'var(--forest-700, #244A3A)',
-              backgroundColor: '#FFFFFF',
-              border: '1px solid var(--forest-200, #C8DDD0)',
-              padding: '3px 10px',
-              borderRadius: '9999px',
-              cursor: 'pointer'
-            }}
-          >
-            {t('providerAuth.fillDemo', 'Auto Fill')}
-          </button>
-        </div>
+        <div style={{ padding: '28px 30px 32px 30px' }}>
 
         {errorMessage && (
           <div style={{
@@ -155,7 +142,8 @@ export default function AdminLoginPage() {
               <Mail size={18} color="var(--text-muted, #8E9B94)" style={{ position: 'absolute', left: '12px', top: '14px' }} />
               <input
                 type="email"
-                placeholder="admin@fixnear.com"
+                autoComplete="username"
+                placeholder={t('auth.emailPlaceholder', 'name@example.com')}
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 required
@@ -182,7 +170,8 @@ export default function AdminLoginPage() {
             <div style={{ position: 'relative' }}>
               <Lock size={18} color="var(--text-muted, #8E9B94)" style={{ position: 'absolute', left: '12px', top: '14px' }} />
               <input
-                type="password"
+                type={showPassword ? 'text' : 'password'}
+                autoComplete="current-password"
                 placeholder="••••••••••••"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
@@ -194,19 +183,40 @@ export default function AdminLoginPage() {
                   border: '1.5px solid var(--border-light, #E6EBE7)',
                   backgroundColor: '#FFFFFF',
                   paddingLeft: '40px',
-                  paddingRight: '12px',
+                  paddingRight: '42px',
                   fontSize: '14px',
                   color: 'var(--text-primary, #202B24)',
                   outline: 'none'
                 }}
               />
+              <button
+                type="button"
+                onClick={() => setShowPassword((prev) => !prev)}
+                aria-label={t('auth.togglePassword', 'Toggle password visibility')}
+                style={{
+                  position: 'absolute',
+                  right: '10px',
+                  top: '50%',
+                  transform: 'translateY(-50%)',
+                  background: 'none',
+                  border: 'none',
+                  cursor: 'pointer',
+                  padding: '4px',
+                  color: 'var(--text-muted, #8E9B94)',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center'
+                }}
+              >
+                {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
+              </button>
             </div>
           </div>
 
           <button
             type="submit"
             disabled={submitting}
-            className="btn btn-primary"
+            className="btn btn-gold"
             style={{
               width: '100%',
               height: '48px',
@@ -216,62 +226,37 @@ export default function AdminLoginPage() {
               marginTop: '8px'
             }}
           >
-            <span>{submitting ? t('common.loading', 'Verifying...') : t('admin.adminLoginTitle', 'Sign in to Central Ops')}</span>
+            <span>{submitting ? t('common.loading', 'Verifying...') : t('nav.login', 'Log In')}</span>
             <ArrowRight size={16} />
           </button>
         </form>
 
         <div style={{ textAlign: 'center', marginTop: '20px', fontSize: '12px', color: 'var(--text-muted, #8E9B94)' }}>
-          {t('admin.securityNotice', 'Restricted platform area. Privileged access is audited.')}
+          {t('admin.securityNotice', 'Restricted staff portal. All sign-in attempts are securely recorded.')}
         </div>
 
-        {/* Portal Switching Gateways */}
         <div style={{
           marginTop: '20px',
           paddingTop: '16px',
           borderTop: '1px solid var(--border-light, #E6EBE7)',
-          display: 'flex',
-          flexDirection: 'column',
-          gap: '8px'
+          textAlign: 'center'
         }}>
           <Link
-            to="/login"
+            to="/"
             style={{
-              display: 'flex',
+              display: 'inline-flex',
               alignItems: 'center',
-              justifyContent: 'space-between',
-              padding: '9px 12px',
-              borderRadius: 'var(--radius-sm, 10px)',
-              backgroundColor: 'var(--forest-50, #F2F7F4)',
-              color: 'var(--forest-900, #13271F)',
-              textDecoration: 'none',
-              fontSize: '12.5px',
-              fontWeight: 600
-            }}
-          >
-            <span>{t('auth.customerPortalLink', 'Customer? Return to Customer Marketplace')}</span>
-            <ArrowRight size={14} color="var(--forest-700, #244A3A)" />
-          </Link>
-
-          <Link
-            to="/provider/login"
-            style={{
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'space-between',
-              padding: '9px 12px',
-              borderRadius: 'var(--radius-sm, 10px)',
-              backgroundColor: '#F8FAFC',
-              color: '#334155',
-              textDecoration: 'none',
-              fontSize: '12.5px',
+              gap: '6px',
+              fontSize: '13px',
               fontWeight: 600,
-              border: '1px solid #E2E8F0'
+              color: 'var(--navy-800, #142D49)',
+              textDecoration: 'none'
             }}
           >
-            <span>{t('auth.servicePartnerPortalLink', 'Service Specialist? Partner Desk Sign In')}</span>
-            <ArrowRight size={14} color="#64748B" />
+            <ArrowLeft size={14} />
+            <span>{t('portal.returnToSelection', 'Return to Portal Selection')}</span>
           </Link>
+        </div>
         </div>
       </div>
     </div>

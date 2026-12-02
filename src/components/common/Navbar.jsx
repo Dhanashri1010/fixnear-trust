@@ -20,7 +20,6 @@ import { useAuth } from '../../context/AuthContext';
 import { useLanguage } from '../../context/LanguageContext';
 import AvatarDropdown from './AvatarDropdown';
 import InitialsAvatar from './InitialsAvatar';
-import UserActionModal from './UserActionModal';
 import BrandLogo from './BrandLogo';
 
 const MAJOR_CITIES = [
@@ -42,7 +41,6 @@ export default function Navbar() {
   const [isCityDropdownOpen, setIsCityDropdownOpen] = useState(false);
   const [customCityInput, setCustomCityInput] = useState('');
   const [navSearch, setNavSearch] = useState('');
-  const [activeActionModal, setActiveActionModal] = useState(null);
   const { lang: currentLang, changeLanguage, t } = useLanguage();
 
   const cityDropdownRef = useRef(null);
@@ -86,6 +84,7 @@ export default function Navbar() {
   };
 
   const displayName = userProfile?.name || currentUser?.name || 'Customer';
+  const isProviderPortal = role === 'provider';
 
   return (
     <header style={{ position: 'sticky', top: 0, zIndex: 900 }} className="glass-nav">
@@ -93,13 +92,15 @@ export default function Navbar() {
 
         {/* Brand Logo */}
         <BrandLogo
-          to="/"
+          to={isProviderPortal ? '/provider/dashboard' : '/'}
           size="md"
+          variant="dark"
           showTagline
-          title="Return to Home"
+          title={isProviderPortal ? 'Partner Desk' : 'Return to Home'}
         />
 
-        {/* Real Dynamic Location Selector Pill */}
+        {/* Real Dynamic Location Selector Pill (Customer Storefront Only) */}
+        {!isProviderPortal && (
         <div style={{ position: 'relative' }} ref={cityDropdownRef}>
           <div
             style={{
@@ -108,8 +109,8 @@ export default function Navbar() {
               gap: '8px',
               padding: '7px 12px',
               borderRadius: 'var(--radius-sm)',
-              backgroundColor: 'var(--bg-card)',
-              border: '1px solid var(--border-light)',
+              backgroundColor: 'rgba(255, 255, 255, 0.1)',
+              border: '1px solid rgba(220, 230, 239, 0.22)',
               fontSize: '13px',
               fontWeight: 600,
               cursor: 'pointer',
@@ -119,11 +120,11 @@ export default function Navbar() {
             className="nav-desktop-links"
             onClick={() => setIsCityDropdownOpen(!isCityDropdownOpen)}
           >
-            <MapPin size={16} color="var(--forest-700)" />
-            <span style={{ color: 'var(--text-primary)', maxWidth: '160px', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+            <MapPin size={16} color="#D5A34D" />
+            <span style={{ color: '#F7F3EA', maxWidth: '150px', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
               {selectedCity || 'Mumbai'}
             </span>
-            <ChevronDown size={14} color="var(--text-muted)" />
+            <ChevronDown size={14} color="#DCE6EF" />
           </div>
 
           {/* City Picker Dropdown */}
@@ -191,114 +192,54 @@ export default function Navbar() {
             </div>
           )}
         </div>
+        )}
 
-        {/* Search Bar in Navbar */}
+        {/* Search Bar in Navbar (Customer Storefront Only) */}
+        {!isProviderPortal && (
         <div
           className="nav-desktop-links"
           style={{
             display: 'flex',
             alignItems: 'center',
             gap: '8px',
-            backgroundColor: '#FFFFFF',
-            border: '1px solid var(--border-light)',
+            backgroundColor: 'rgba(255, 255, 255, 0.96)',
+            border: '1px solid rgba(220, 230, 239, 0.35)',
             borderRadius: 'var(--radius-full)',
-            padding: '6px 14px',
-            width: '210px',
+            padding: '5px 14px',
+            width: '190px',
             flexShrink: 0
           }}
         >
-          <Search size={15} color="var(--forest-700)" />
+          <Search size={14} color="var(--navy-800)" style={{ flexShrink: 0 }} />
           <input
             type="text"
-            placeholder={t('common.searchPlaceholder', 'Search catalog & pros...')}
+            className="fn-bare-input"
+            placeholder={t('common.searchPlaceholder', 'Search services...')}
             value={navSearch}
             onChange={(e) => setNavSearch(e.target.value)}
             onKeyDown={handleNavSearch}
             style={{
-              border: 'none',
-              background: 'none',
-              outline: 'none',
               fontSize: '13px',
               width: '100%',
               color: 'var(--text-primary)'
             }}
           />
         </div>
+        )}
 
-        {/* Navigation Links — Strictly Isolated by Role and Current Portal Desk */}
+        {/* Navigation Links — Strictly Isolated by Role */}
         <nav className="nav-desktop-links" style={{ display: 'flex', alignItems: 'center', gap: '20px', flexShrink: 0 }}>
-          {/* ===================== ADMIN DESK PORTAL ===================== */}
-          {location.pathname.startsWith('/admin') && location.pathname !== '/admin/login' ? (
-            <>
-              <Link
-                to="/admin"
-                style={{
-                  fontSize: '13.5px',
-                  fontWeight: location.pathname === '/admin' ? 700 : 600,
-                  color: location.pathname === '/admin' ? 'var(--forest-800)' : 'var(--text-secondary)',
-                  textDecoration: 'none'
-                }}
-              >
-                {t('admin.deskTitle', 'Central Ops')}
-              </Link>
-
-              <Link
-                to="/admin/bookings"
-                style={{
-                  fontSize: '13.5px',
-                  fontWeight: location.pathname.startsWith('/admin/bookings') ? 700 : 600,
-                  color: location.pathname.startsWith('/admin/bookings') ? 'var(--forest-800)' : 'var(--text-secondary)',
-                  textDecoration: 'none'
-                }}
-              >
-                {t('admin.navBookings', 'Bookings Ops')}
-              </Link>
-
-              <Link
-                to="/admin/disputes"
-                style={{
-                  fontSize: '13.5px',
-                  fontWeight: location.pathname.startsWith('/admin/disputes') ? 700 : 600,
-                  color: location.pathname.startsWith('/admin/disputes') ? 'var(--forest-800)' : 'var(--text-secondary)',
-                  textDecoration: 'none'
-                }}
-              >
-                {t('admin.navDisputes', 'Disputes')}
-              </Link>
-
-              <Link
-                to="/services"
-                style={{
-                  fontSize: '13.5px',
-                  fontWeight: 600,
-                  color: 'var(--forest-800)',
-                  textDecoration: 'none'
-                }}
-              >
-                {t('nav.catalog', 'Browse Services')}
-              </Link>
-
-              <Link
-                to="/"
-                style={{
-                  fontSize: '13.5px',
-                  fontWeight: 600,
-                  color: 'var(--forest-800)',
-                  textDecoration: 'none'
-                }}
-              >
-                {t('common.storefront', 'Customer Storefront')}
-              </Link>
-            </>
-          ) : location.pathname.startsWith('/provider') && location.pathname !== '/provider/login' && location.pathname !== '/provider/register' ? (
+          {isProviderPortal ? (
             /* ===================== PROVIDER DESK PORTAL ===================== */
             <>
               <Link
                 to="/provider/dashboard"
                 style={{
                   fontSize: '13.5px',
-                  fontWeight: (location.pathname === '/provider/dashboard' && !location.search.includes('active') && !location.search.includes('reviews')) ? 700 : 600,
-                  color: (location.pathname === '/provider/dashboard' && !location.search.includes('active') && !location.search.includes('reviews')) ? 'var(--forest-800)' : 'var(--text-secondary)',
+                  fontWeight: (location.pathname === '/provider/dashboard' && (!location.search || location.search.includes('active-jobs'))) ? 700 : 500,
+                  color: (location.pathname === '/provider/dashboard' && (!location.search || location.search.includes('active-jobs'))) ? '#FFFFFF' : '#DCE6EF',
+                  borderBottom: (location.pathname === '/provider/dashboard' && (!location.search || location.search.includes('active-jobs'))) ? '2px solid #D5A34D' : '2px solid transparent',
+                  paddingBottom: '4px',
                   textDecoration: 'none'
                 }}
               >
@@ -306,11 +247,13 @@ export default function Navbar() {
               </Link>
 
               <Link
-                to="/provider/dashboard?tab=active"
+                to="/provider/dashboard?tab=active-jobs"
                 style={{
                   fontSize: '13.5px',
-                  fontWeight: location.search.includes('active') ? 700 : 600,
-                  color: location.search.includes('active') ? 'var(--forest-800)' : 'var(--text-secondary)',
+                  fontWeight: location.search.includes('active') ? 700 : 500,
+                  color: location.search.includes('active') ? '#FFFFFF' : '#DCE6EF',
+                  borderBottom: location.search.includes('active') ? '2px solid #D5A34D' : '2px solid transparent',
+                  paddingBottom: '4px',
                   textDecoration: 'none'
                 }}
               >
@@ -318,66 +261,76 @@ export default function Navbar() {
               </Link>
 
               <Link
+                to="/provider/dashboard?tab=history"
+                style={{
+                  fontSize: '13.5px',
+                  fontWeight: location.search.includes('history') ? 700 : 500,
+                  color: location.search.includes('history') ? '#FFFFFF' : '#DCE6EF',
+                  borderBottom: location.search.includes('history') ? '2px solid #D5A34D' : '2px solid transparent',
+                  paddingBottom: '4px',
+                  textDecoration: 'none'
+                }}
+              >
+                {t('providerDashboard.tabHistory', 'History')}
+              </Link>
+
+              <Link
+                to="/provider/dashboard?tab=earnings"
+                style={{
+                  fontSize: '13.5px',
+                  fontWeight: location.search.includes('earnings') ? 700 : 500,
+                  color: location.search.includes('earnings') ? '#FFFFFF' : '#DCE6EF',
+                  borderBottom: location.search.includes('earnings') ? '2px solid #D5A34D' : '2px solid transparent',
+                  paddingBottom: '4px',
+                  textDecoration: 'none'
+                }}
+              >
+                {t('providerDashboard.tabEarnings', 'Earnings')}
+              </Link>
+
+              <Link
                 to="/provider/dashboard?tab=reviews"
                 style={{
                   fontSize: '13.5px',
-                  fontWeight: location.search.includes('reviews') ? 700 : 600,
-                  color: location.search.includes('reviews') ? 'var(--forest-800)' : 'var(--text-secondary)',
+                  fontWeight: location.search.includes('reviews') ? 700 : 500,
+                  color: location.search.includes('reviews') ? '#FFFFFF' : '#DCE6EF',
+                  borderBottom: location.search.includes('reviews') ? '2px solid #D5A34D' : '2px solid transparent',
+                  paddingBottom: '4px',
                   textDecoration: 'none'
                 }}
               >
                 {t('providerDashboard.tabReviews', 'Ratings & Reviews')}
-              </Link>
-
-              <Link
-                to="/services"
-                style={{
-                  fontSize: '13.5px',
-                  fontWeight: 600,
-                  color: 'var(--forest-800)',
-                  textDecoration: 'none'
-                }}
-              >
-                {t('nav.catalog', 'Browse Services')}
-              </Link>
-
-              <Link
-                to="/"
-                style={{
-                  fontSize: '13.5px',
-                  fontWeight: 600,
-                  color: 'var(--forest-800)',
-                  textDecoration: 'none'
-                }}
-              >
-                {t('common.storefront', 'Customer Storefront')}
               </Link>
             </>
           ) : (
             /* ===================== CUSTOMER STOREFRONT (MARKETPLACE) ===================== */
             <>
               <Link
+                to="/"
+                style={{
+                  fontSize: '13.5px',
+                  fontWeight: location.pathname === '/' ? 700 : 500,
+                  color: location.pathname === '/' ? '#FFFFFF' : '#DCE6EF',
+                  borderBottom: location.pathname === '/' ? '2px solid #D5A34D' : '2px solid transparent',
+                  paddingBottom: '4px',
+                  textDecoration: 'none'
+                }}
+              >
+                {t('nav.home', 'Home')}
+              </Link>
+
+              <Link
                 to="/services"
                 style={{
                   fontSize: '13.5px',
-                  fontWeight: location.pathname.startsWith('/services') ? 700 : 600,
-                  color: location.pathname.startsWith('/services') ? 'var(--forest-800)' : 'var(--text-secondary)',
+                  fontWeight: location.pathname.startsWith('/services') ? 700 : 500,
+                  color: location.pathname.startsWith('/services') ? '#FFFFFF' : '#DCE6EF',
+                  borderBottom: location.pathname.startsWith('/services') ? '2px solid #D5A34D' : '2px solid transparent',
+                  paddingBottom: '4px',
                   textDecoration: 'none'
                 }}
               >
                 {t('nav.catalog', 'Services')}
-              </Link>
-
-              <Link
-                to="/track"
-                style={{
-                  fontSize: '13.5px',
-                  fontWeight: location.pathname.startsWith('/track') ? 700 : 600,
-                  color: location.pathname.startsWith('/track') ? 'var(--forest-800)' : 'var(--text-secondary)',
-                  textDecoration: 'none'
-                }}
-              >
-                {t('nav.trackJob', 'Track Job')}
               </Link>
 
               {role === 'customer' && currentUser && (
@@ -385,8 +338,10 @@ export default function Navbar() {
                   to="/bookings"
                   style={{
                     fontSize: '13.5px',
-                    fontWeight: location.pathname === '/bookings' ? 700 : 600,
-                    color: location.pathname === '/bookings' ? 'var(--forest-800)' : 'var(--text-secondary)',
+                    fontWeight: location.pathname === '/bookings' ? 700 : 500,
+                    color: location.pathname === '/bookings' ? '#FFFFFF' : '#DCE6EF',
+                    borderBottom: location.pathname === '/bookings' ? '2px solid #D5A34D' : '2px solid transparent',
+                    paddingBottom: '4px',
                     textDecoration: 'none'
                   }}
                 >
@@ -395,106 +350,81 @@ export default function Navbar() {
               )}
 
               <Link
+                to="/track"
+                style={{
+                  fontSize: '13.5px',
+                  fontWeight: location.pathname.startsWith('/track') ? 700 : 500,
+                  color: location.pathname.startsWith('/track') ? '#FFFFFF' : '#DCE6EF',
+                  borderBottom: location.pathname.startsWith('/track') ? '2px solid #D5A34D' : '2px solid transparent',
+                  paddingBottom: '4px',
+                  textDecoration: 'none'
+                }}
+              >
+                {t('nav.trackJob', 'Track Job')}
+              </Link>
+
+              <Link
                 to="/support"
                 style={{
                   fontSize: '13.5px',
-                  fontWeight: location.pathname === '/support' ? 700 : 600,
-                  color: location.pathname === '/support' ? 'var(--forest-800)' : 'var(--text-secondary)',
+                  fontWeight: location.pathname === '/support' ? 700 : 500,
+                  color: location.pathname === '/support' ? '#FFFFFF' : '#DCE6EF',
+                  borderBottom: location.pathname === '/support' ? '2px solid #D5A34D' : '2px solid transparent',
+                  paddingBottom: '4px',
                   textDecoration: 'none'
                 }}
               >
                 {t('nav.help', 'Help & Support')}
               </Link>
-
-              {!currentUser && (
-                <Link
-                  to="/provider/login"
-                  style={{
-                    fontSize: '13.5px',
-                    fontWeight: 600,
-                    color: 'var(--forest-700)',
-                    textDecoration: 'none'
-                  }}
-                >
-                  {t('nav.joinPartner', 'Join as Partner')}
-                </Link>
-              )}
             </>
           )}
         </nav>
 
         {/* Actions & Avatar / Login Trigger */}
-        <div style={{ display: 'flex', alignItems: 'center', gap: '12px', flexShrink: 0 }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flexShrink: 0 }}>
 
           {/* Language Selector Dropdown */}
           <div style={{
             display: 'flex',
             alignItems: 'center',
-            gap: '4px',
-            padding: '4px 8px',
+            gap: '6px',
+            padding: '5px 10px',
             borderRadius: 'var(--radius-sm)',
-            border: '1px solid var(--border-light)',
-            backgroundColor: '#FFFFFF',
+            border: '1px solid rgba(220, 230, 239, 0.28)',
+            backgroundColor: 'rgba(13, 32, 53, 0.55)',
             fontSize: '12px',
-            color: 'var(--text-secondary)'
+            color: '#FFFFFF'
           }}>
-            <Globe size={13} color="var(--forest-700)" />
+            <Globe size={14} color="#D5A34D" />
             <select
+              className="fn-nav-lang-select"
               value={currentLang}
               onChange={(e) => handleLanguageChange(e.target.value)}
-              style={{
-                border: 'none',
-                background: 'transparent',
-                fontSize: '12px',
-                fontWeight: 600,
-                color: 'var(--forest-800)',
-                cursor: 'pointer',
-                outline: 'none'
-              }}
               aria-label="Select Language"
             >
-              <option value="en">EN</option>
-              <option value="hi">HI (हिंदी)</option>
-              <option value="mr">MR (मराठी)</option>
+              <option value="en" style={{ color: '#0D2035', backgroundColor: '#FFFFFF' }}>EN</option>
+              <option value="hi" style={{ color: '#0D2035', backgroundColor: '#FFFFFF' }}>HI (हिंदी)</option>
+              <option value="mr" style={{ color: '#0D2035', backgroundColor: '#FFFFFF' }}>MR (मराठी)</option>
             </select>
           </div>
 
-          {/* Role-Specific Action or Fast Switch Pill */}
-          {role === 'admin' ? (
-            <Link
-              to="/admin"
-              className="badge"
-              style={{
-                backgroundColor: 'var(--forest-700)',
-                color: '#FFFFFF',
-                fontWeight: 700,
-                fontSize: '12px',
-                padding: '6px 12px',
-                borderRadius: 'var(--radius-sm)',
-                textDecoration: 'none',
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '6px'
-              }}
-            >
-              <span>{t('admin.opsConsole', 'Ops Console')}</span>
-            </Link>
-          ) : role === 'provider' ? (
+          {/* Role-Specific Action Pill */}
+          {isProviderPortal ? (
             <Link
               to="/provider/dashboard"
               className="badge"
               style={{
-                backgroundColor: 'var(--forest-100)',
-                color: 'var(--forest-900)',
+                backgroundColor: 'rgba(213, 163, 77, 0.18)',
+                color: '#E2B86B',
                 fontWeight: 700,
                 fontSize: '12px',
-                padding: '6px 12px',
+                padding: '7px 12px',
                 borderRadius: 'var(--radius-sm)',
                 textDecoration: 'none',
                 display: 'inline-flex',
                 alignItems: 'center',
                 gap: '6px',
-                border: '1px solid var(--forest-200)'
+                border: '1px solid rgba(213, 163, 77, 0.45)'
               }}
             >
               <Wrench size={13} />
@@ -503,8 +433,8 @@ export default function Navbar() {
           ) : (
             <Link
               to="/book"
-              className="btn btn-primary btn-sm"
-              style={{ textDecoration: 'none', padding: '6px 14px' }}
+              className="btn btn-gold btn-sm"
+              style={{ textDecoration: 'none', padding: '7px 14px', borderRadius: 'var(--radius-sm)' }}
             >
               <Wrench size={14} />
               <span>{t('common.bookNow', 'Book Now')}</span>
@@ -515,17 +445,19 @@ export default function Navbar() {
           {currentUser ? (
             <div style={{ position: 'relative' }}>
               <button
-                onClick={() => setIsDropdownOpen(!isDropdownOpen)}
+                type="button"
+                onMouseDown={(e) => e.stopPropagation()}
+                onClick={() => setIsDropdownOpen((prev) => !prev)}
                 style={{
                   display: 'flex',
                   alignItems: 'center',
                   gap: '8px',
-                  padding: '4px',
+                  padding: '4px 10px 4px 5px',
                   borderRadius: 'var(--radius-full)',
-                  border: '2px solid transparent',
-                  borderColor: isDropdownOpen ? 'var(--forest-700)' : 'transparent',
+                  border: '1.5px solid',
+                  borderColor: isDropdownOpen ? '#D5A34D' : 'rgba(220, 230, 239, 0.25)',
                   transition: 'border-color 150ms ease',
-                  background: 'transparent',
+                  background: 'rgba(255, 255, 255, 0.08)',
                   cursor: 'pointer'
                 }}
                 title="Open Account Menu"
@@ -535,20 +467,23 @@ export default function Navbar() {
                   <InitialsAvatar
                     name={displayName}
                     avatarUrl={userProfile?.avatar || currentUser?.avatar}
-                    size={36}
+                    size={32}
                   />
                   <span style={{
                     position: 'absolute',
                     bottom: '0',
                     right: '0',
-                    width: '10px',
-                    height: '10px',
-                    backgroundColor: role === 'admin' ? 'var(--forest-700)' : '#10B981',
+                    width: '9px',
+                    height: '9px',
+                    backgroundColor: '#10B981',
                     borderRadius: '50%',
-                    border: '2px solid #FFFFFF'
+                    border: '2px solid #142D49'
                   }} />
                 </div>
-                <ChevronDown size={14} color="var(--text-muted)" />
+                <span className="nav-desktop-links" style={{ fontSize: '12.5px', fontWeight: 600, color: '#F7F3EA', maxWidth: '90px', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                  {displayName.split(' ')[0]}
+                </span>
+                <ChevronDown size={14} color="#DCE6EF" />
               </button>
 
               <AvatarDropdown
@@ -556,7 +491,7 @@ export default function Navbar() {
                 onClose={() => setIsDropdownOpen(false)}
                 onSelectOption={(option) => {
                   setIsDropdownOpen(false);
-                  setActiveActionModal(option);
+                  window.dispatchEvent(new CustomEvent('open-user-modal', { detail: option }));
                 }}
               />
             </div>
@@ -574,12 +509,6 @@ export default function Navbar() {
         </div>
 
       </div>
-
-      {/* Connected User Action Modal */}
-      <UserActionModal
-        activeAction={activeActionModal}
-        onClose={() => setActiveActionModal(null)}
-      />
     </header>
   );
 }

@@ -45,6 +45,7 @@ const SIZE_PRESETS = {
 export default function BrandLogo({
   to = null,
   size = 'md',
+  variant = 'light', // 'light' (on Warm Ivory/White) | 'dark' (on Midnight Navy)
   showTagline = false,
   centered = false,
   title = 'FixNear Trust',
@@ -57,6 +58,7 @@ export default function BrandLogo({
   }, []);
 
   const preset = SIZE_PRESETS[size] || SIZE_PRESETS.md;
+  const isDark = variant === 'dark';
 
   const content = (
     <div
@@ -75,12 +77,13 @@ export default function BrandLogo({
           width: preset.boxSize,
           height: preset.boxSize,
           borderRadius: preset.radius,
-          backgroundColor: 'var(--forest-700, #244A3A)',
+          backgroundColor: isDark ? 'rgba(255, 255, 255, 0.1)' : 'var(--navy-800, #142D49)',
+          border: isDark ? '1px solid rgba(213, 163, 77, 0.45)' : '1px solid rgba(213, 163, 77, 0.25)',
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
-          color: '#FFFFFF',
-          boxShadow: 'var(--shadow-sm, 0 1px 3px rgba(32, 43, 36, 0.08))',
+          color: 'var(--gold-500, #D5A34D)',
+          boxShadow: 'var(--shadow-sm, 0 1px 3px rgba(13, 32, 53, 0.08))',
           flexShrink: 0,
         }}
       >
@@ -94,7 +97,7 @@ export default function BrandLogo({
               fontFamily: 'var(--font-heading)',
               fontSize: preset.titleSize,
               fontWeight: 800,
-              color: 'var(--forest-900, #13271F)',
+              color: isDark ? '#FFFFFF' : 'var(--navy-900, #0D2035)',
               letterSpacing: '-0.03em',
             }}
           >
@@ -105,12 +108,12 @@ export default function BrandLogo({
               fontSize: preset.badgeSize,
               fontWeight: 800,
               letterSpacing: '0.08em',
-              backgroundColor: 'var(--forest-100, #E8F0EA)',
-              color: 'var(--forest-700, #244A3A)',
+              backgroundColor: isDark ? 'rgba(213, 163, 77, 0.18)' : 'var(--gold-100, #FBF4E4)',
+              color: isDark ? 'var(--gold-400, #E2B86B)' : '#8B601B',
               padding: preset.badgePadding,
               borderRadius: '4px',
               textTransform: 'uppercase',
-              border: '1px solid rgba(36, 74, 58, 0.12)',
+              border: isDark ? '1px solid rgba(213, 163, 77, 0.45)' : '1px solid rgba(213, 163, 77, 0.4)',
               lineHeight: 1.2,
             }}
           >
@@ -123,7 +126,7 @@ export default function BrandLogo({
             className="fn-brand-tagline"
             style={{
               fontSize: preset.taglineSize,
-              color: 'var(--text-muted, #8E9B94)',
+              color: isDark ? 'rgba(220, 230, 239, 0.78)' : 'var(--text-muted, #6C7D90)',
               fontWeight: 500,
               marginTop: '2px',
             }}

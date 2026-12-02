@@ -19,7 +19,6 @@ import {
   Briefcase,
   LayoutDashboard,
   LogOut,
-  Globe,
   FileText
 } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
@@ -34,8 +33,7 @@ export default function AvatarDropdown({ isOpen, onClose, onSelectOption = () =>
 
   const handleAdminSignOut = async () => {
     onClose();
-    await logOut();
-    navigate('/admin/login');
+    await logOut('/');
   };
 
   const displayName = userProfile?.name || currentUser?.name || "FixNear User";
@@ -116,9 +114,11 @@ export default function AvatarDropdown({ isOpen, onClose, onSelectOption = () =>
         top: 'calc(100% + 12px)',
         right: 0,
         width: '290px',
+        maxHeight: 'calc(100vh - 96px)',
+        overflowY: 'auto',
         backgroundColor: '#FFFFFF',
         borderRadius: 'var(--radius-md)',
-        boxShadow: '0 8px 30px rgba(32, 43, 36, 0.12)',
+        boxShadow: '0 12px 32px rgba(19, 39, 31, 0.16)',
         border: '1.5px solid var(--border-light)',
         padding: '8px 0',
         zIndex: 1000,
@@ -221,6 +221,22 @@ export default function AvatarDropdown({ isOpen, onClose, onSelectOption = () =>
 
             <button 
               className="menu-item"
+              onClick={() => { onSelectOption('Sign out'); onClose(); }}
+              style={{
+                ...menuItemStyle,
+                color: '#B91C1C',
+                fontWeight: 600
+              }}
+            >
+              <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+                <LogOut size={16} color="#B91C1C" />
+                <span>{t('accountMenu.signOut', 'Sign Out')}</span>
+              </div>
+              <ChevronRight size={14} color="#B91C1C" />
+            </button>
+
+            <button 
+              className="menu-item"
               onClick={() => { onSelectOption('DeleteAccount'); onClose(); }}
               style={{
                 ...menuItemStyle,
@@ -311,12 +327,28 @@ export default function AvatarDropdown({ isOpen, onClose, onSelectOption = () =>
             >
               <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
                 <Download size={16} color="var(--forest-700)" />
-                <span>{t('userActions.downloadTitle', 'Download My Data (GDPR / DPDP)')}</span>
+                <span>{t('userActions.downloadTitle', 'Download My Data')}</span>
               </div>
               <ChevronRight size={14} color="var(--text-muted)" />
             </button>
 
             <div style={{ height: '1px', backgroundColor: 'var(--border-light)', margin: '6px 0' }} />
+
+            <button 
+              className="menu-item"
+              onClick={() => { onSelectOption('Sign out'); onClose(); }}
+              style={{
+                ...menuItemStyle,
+                color: '#B91C1C',
+                fontWeight: 600
+              }}
+            >
+              <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+                <LogOut size={16} color="#B91C1C" />
+                <span>{t('accountMenu.signOut', 'Sign Out')}</span>
+              </div>
+              <ChevronRight size={14} color="#B91C1C" />
+            </button>
 
             <button 
               className="menu-item"
@@ -353,18 +385,6 @@ export default function AvatarDropdown({ isOpen, onClose, onSelectOption = () =>
                 <span>{t('admin.deskTitle', 'Central Operations Desk')}</span>
               </div>
               <ChevronRight size={14} color="var(--forest-700)" />
-            </button>
-
-            <button 
-              className="menu-item"
-              onClick={() => handleNavigate('/services')}
-              style={menuItemStyle}
-            >
-              <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                <Globe size={16} color="var(--forest-700)" />
-                <span>{t('nav.catalog', 'Browse Marketplace & Services')}</span>
-              </div>
-              <ChevronRight size={14} color="var(--text-muted)" />
             </button>
 
             <button 

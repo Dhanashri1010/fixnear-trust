@@ -77,7 +77,7 @@ export default function TermsPage() {
           </p>
 
           <h2 style={{ fontSize: '18px', fontWeight: 800, color: 'var(--forest-900)', marginBottom: '10px' }}>
-            {t('legal.section2Terms', '2. Finish Code Escrow: Work is deemed accepted only when the customer provides their private 4-digit finish code.')}
+            {t('legal.section2Terms', '2. Completion Code Protection: Work is accepted only when the customer shares their private 4-digit finish code.')}
           </h2>
           <p style={{ marginBottom: '20px' }}>
             {t('tracking.finishCodeDesc', 'Give this 4-digit code to the specialist ONLY when you have inspected and accepted the completed work.')}

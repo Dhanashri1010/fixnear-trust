@@ -26,7 +26,7 @@ export default function HowItWorks() {
     {
       num: t('home.step3Num', '03'),
       icon: FileCheck,
-      title: t('home.step3TitleFull', 'Digital Quotation Approval'),
+      title: t('home.step3TitleFull', 'Approve Repair Quote Online'),
       desc: t('home.step3DescFull', 'If additional replacement parts are required, approve the itemized quote on your screen before work starts.')
     },
     {
@@ -38,7 +38,7 @@ export default function HowItWorks() {
   ];
 
   return (
-    <section className="section-spacing" style={{ backgroundColor: 'rgba(255, 255, 255, 0.86)', borderTop: '1px solid var(--border-light)' }}>
+    <section className="section-spacing" style={{ backgroundColor: 'rgba(220, 230, 239, 0.25)', borderTop: '1px solid var(--border-light)' }}>
       <div className="container">
 
         {/* Header */}
@@ -52,7 +52,7 @@ export default function HowItWorks() {
             {t('home.howItWorks', 'How FixNear Works')}
           </h2>
           <p style={{ color: 'var(--text-secondary)', fontSize: '15.5px' }}>
-            {t('home.howItWorksSubtitle', 'Engineered to eliminate surprise doorstep estimates, low-quality repairs, and unverified service partners.')}
+            {t('home.howItWorksSubtitle', 'Designed to eliminate surprise doorstep estimates, poor repairs, and unverified technicians.')}
           </p>
         </div>
 
@@ -71,8 +71,9 @@ export default function HowItWorks() {
                 style={{
                   padding: '24px',
                   borderRadius: 'var(--radius-lg)',
-                  backgroundColor: 'var(--bg-warm)',
+                  backgroundColor: '#FFFFFF',
                   border: '1px solid var(--border-light)',
+                  boxShadow: 'var(--shadow-sm)',
                   position: 'relative'
                 }}
               >

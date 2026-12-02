@@ -31,7 +31,7 @@ export default class ErrorBoundary extends React.Component {
       return (
         <div style={{
           minHeight: '100vh',
-          backgroundColor: '#F7F9F7',
+          backgroundColor: '#F7F3EA',
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
@@ -45,7 +45,7 @@ export default class ErrorBoundary extends React.Component {
             borderRadius: '16px',
             padding: '36px 28px',
             boxShadow: '0 8px 30px rgba(32, 43, 36, 0.08)',
-            border: '1.5px solid #E6EBE7',
+            border: '1.5px solid #DCE6EF',
             textAlign: 'center'
           }}>
             <div style={{ display: 'flex', justifyContent: 'center', marginBottom: '20px' }}>
@@ -65,10 +65,10 @@ export default class ErrorBoundary extends React.Component {
               <ShieldAlert size={28} />
             </div>
 
-            <h2 style={{ fontSize: '20px', fontWeight: 800, color: '#13271F', marginBottom: '8px' }}>
+            <h2 style={{ fontSize: '20px', fontWeight: 800, color: '#0D2035', marginBottom: '8px' }}>
               {t('common.displayNotice', 'Platform Display Notice')}
             </h2>
-            <p style={{ fontSize: '13.5px', color: '#64796B', marginBottom: '20px', lineHeight: 1.5 }}>
+            <p style={{ fontSize: '13.5px', color: '#485B70', marginBottom: '20px', lineHeight: 1.5 }}>
               {t('common.displayNoticeDesc', 'A display component encountered an unexpected state. You can reload the page or return to the marketplace.')}
             </p>
 
@@ -98,7 +98,7 @@ export default class ErrorBoundary extends React.Component {
                   display: 'inline-flex',
                   alignItems: 'center',
                   gap: '8px',
-                  backgroundColor: '#244A3A',
+                  backgroundColor: '#142D49',
                   color: '#FFFFFF',
                   border: 'none',
                   borderRadius: '8px',
@@ -120,8 +120,8 @@ export default class ErrorBoundary extends React.Component {
                   alignItems: 'center',
                   gap: '8px',
                   backgroundColor: '#FFFFFF',
-                  color: '#244A3A',
-                  border: '1px solid #DCE4DF',
+                  color: '#142D49',
+                  border: '1px solid #DCE6EF',
                   borderRadius: '8px',
                   padding: '10px 20px',
                   fontSize: '13.5px',

@@ -1,4 +1,5 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
+import { createPortal } from 'react-dom';
 import { 
   X, 
   User, 
@@ -22,33 +23,11 @@ import InitialsAvatar from './InitialsAvatar';
 import BrandLogo from './BrandLogo';
 
 export default function UserActionModal({ activeAction, onClose }) {
-  const [currentModalAction, setCurrentModalAction] = useState(activeAction);
-
-  useEffect(() => {
-    setCurrentModalAction(activeAction);
-  }, [activeAction]);
-
-  useEffect(() => {
-    const handleCustomOpen = (e) => {
-      if (e.detail) setCurrentModalAction(e.detail);
-    };
-    const handleKeyDown = (e) => {
-      if (e.key === 'Escape') onClose();
-    };
-    window.addEventListener('open-user-modal', handleCustomOpen);
-    window.addEventListener('keydown', handleKeyDown);
-    return () => {
-      window.removeEventListener('open-user-modal', handleCustomOpen);
-      window.removeEventListener('keydown', handleKeyDown);
-    };
-  }, [onClose]);
-
-  if (!currentModalAction) return null;
-
   const navigate = useNavigate();
   const { currentUser, userProfile, logOut } = useAuth();
-  const { t, getErrorMessage, formatDate, formatTime } = useLanguage();
+  const { lang: currentLang, changeLanguage, t, getErrorMessage, formatDate, formatTime } = useLanguage();
 
+  const [currentModalAction, setCurrentModalAction] = useState(activeAction);
   const [notifications, setNotifications] = useState([]);
   const [loadingNotifs, setLoadingNotifs] = useState(false);
   const [downloading, setDownloading] = useState(false);
@@ -56,6 +35,99 @@ export default function UserActionModal({ activeAction, onClose }) {
   const [deleting, setDeleting] = useState(false);
   const [deleteError, setDeleteError] = useState('');
   const [deleteSuccess, setDeleteSuccess] = useState(false);
+
+  const handleClose = useCallback(() => {
+    setCurrentModalAction(null);
+    setDeleteError('');
+    setDeletePassword('');
+    setDeleteSuccess(false);
+    if (onClose) onClose();
+  }, [onClose]);
+
+  useEffect(() => {
+    setCurrentModalAction(activeAction);
+    setDeleteError('');
+    setDeletePassword('');
+    setDeleteSuccess(false);
+  }, [activeAction]);
+
+  useEffect(() => {
+    const handleCustomOpen = (e) => {
+      if (e.detail) {
+        setDeleteError('');
+        setDeletePassword('');
+        setDeleteSuccess(false);
+        setCurrentModalAction(e.detail);
+      }
+    };
+    const handleKeyDown = (e) => {
+      if (e.key === 'Escape' && currentModalAction) {
+        handleClose();
+      }
+    };
+    window.addEventListener('open-user-modal', handleCustomOpen);
+    window.addEventListener('keydown', handleKeyDown);
+    return () => {
+      window.removeEventListener('open-user-modal', handleCustomOpen);
+      window.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [currentModalAction, handleClose]);
+
+  // Prevent background page scroll while modal is open
+  useEffect(() => {
+    if (!currentModalAction) return undefined;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.body.style.overflow = prevOverflow;
+    };
+  }, [currentModalAction]);
+
+  const actionNormalized = (currentModalAction || '').toLowerCase();
+  const isProfile = actionNormalized.includes('profile');
+  const isNotif = actionNormalized.includes('notif');
+  const isSettings = actionNormalized.includes('setting') && !isProfile;
+  const isDownload = actionNormalized.includes('download') || actionNormalized.includes('data');
+  const isDelete = actionNormalized.includes('delete');
+  const isSignOut = actionNormalized.includes('sign');
+  const isDefault = Boolean(currentModalAction) && !isProfile && !isNotif && !isSettings && !isDownload && !isDelete && !isSignOut;
+
+  useEffect(() => {
+    if (!currentModalAction || !isNotif || !currentUser) return undefined;
+    let isMounted = true;
+    setLoadingNotifs(true);
+    notificationsAPI.getNotifications()
+      .then((res) => {
+        if (isMounted && res.success && res.notifications) {
+          setNotifications(res.notifications);
+        }
+      })
+      .catch(() => {})
+      .finally(() => {
+        if (isMounted) setLoadingNotifs(false);
+      });
+
+    let socket = null;
+    const handleNewNotif = (notif) => {
+      setNotifications((prev) => [notif, ...prev]);
+    };
+    try {
+      socket = getSocket();
+      socket?.on('notification', handleNewNotif);
+    } catch {
+      // Ignore socket error if uninitialized
+    }
+    return () => {
+      isMounted = false;
+      try {
+        socket?.off('notification', handleNewNotif);
+      } catch {
+        // Ignore cleanup error
+      }
+    };
+  }, [currentModalAction, currentUser, isNotif]);
+
+  if (!currentModalAction) return null;
 
   const handleDownloadData = async () => {
     try {
@@ -89,9 +161,8 @@ export default function UserActionModal({ activeAction, onClose }) {
       await authAPI.deleteMyAccount(deletePassword);
       setDeleteSuccess(true);
       setTimeout(async () => {
-        await logOut();
-        navigate('/login');
-        onClose();
+        handleClose();
+        await logOut('/');
       }, 1500);
     } catch (err) {
       setDeleteError(getErrorMessage(err, t('common.errorGeneral', 'Failed to delete account.')));
@@ -100,42 +171,9 @@ export default function UserActionModal({ activeAction, onClose }) {
     }
   };
 
-  const actionNormalized = (currentModalAction || '').toLowerCase();
-  const isProfile = actionNormalized.includes('profile');
-  const isNotif = actionNormalized.includes('notif');
-  const isSettings = actionNormalized.includes('setting') && !isProfile;
-  const isDownload = actionNormalized.includes('download') || actionNormalized.includes('data');
-  const isDelete = actionNormalized.includes('delete');
-  const isSignOut = actionNormalized.includes('sign');
-  const isDefault = !isProfile && !isNotif && !isSettings && !isDownload && !isDelete && !isSignOut;
-
-  useEffect(() => {
-    if (isNotif && currentUser) {
-      setLoadingNotifs(true);
-      notificationsAPI.getNotifications()
-        .then((res) => {
-          if (res.success && res.notifications) {
-            setNotifications(res.notifications);
-          }
-        })
-        .catch(() => {})
-        .finally(() => setLoadingNotifs(false));
-
-      const socket = getSocket();
-      const handleNewNotif = (notif) => {
-        setNotifications((prev) => [notif, ...prev]);
-      };
-      socket.on('notification', handleNewNotif);
-      return () => {
-        socket.off('notification', handleNewNotif);
-      };
-    }
-  }, [activeAction, currentUser, isNotif]);
-
   const handleSignOutConfirm = async () => {
-    await logOut();
-    onClose();
-    navigate('/login');
+    handleClose();
+    await logOut('/');
   };
 
   const displayName = userProfile?.name || currentUser?.name || 'Customer';
@@ -153,23 +191,21 @@ export default function UserActionModal({ activeAction, onClose }) {
     return currentModalAction;
   };
 
-  return (
+  return createPortal(
     <div 
       onClick={(e) => {
-        if (e.target === e.currentTarget) onClose();
+        if (e.target === e.currentTarget) handleClose();
       }}
       style={{
         position: 'fixed',
-        top: 0,
-        left: 0,
-        right: 0,
-        bottom: 0,
-        backgroundColor: 'rgba(15, 23, 42, 0.45)',
-        backdropFilter: 'blur(3px)',
+        inset: 0,
+        backgroundColor: 'rgba(19, 39, 31, 0.52)',
+        backdropFilter: 'blur(4px)',
+        WebkitBackdropFilter: 'blur(4px)',
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
-        zIndex: 1000,
+        zIndex: 1100,
         padding: '20px'
       }}
     >
@@ -177,35 +213,39 @@ export default function UserActionModal({ activeAction, onClose }) {
         className="card"
         style={{
           width: '100%',
-          maxWidth: '540px',
-          maxHeight: '85vh',
-          overflowY: 'auto',
+          maxWidth: '520px',
+          maxHeight: '88vh',
+          display: 'flex',
+          flexDirection: 'column',
+          overflow: 'hidden',
           backgroundColor: '#FFFFFF',
           borderRadius: 'var(--radius-xl)',
-          boxShadow: 'var(--shadow-lg)',
+          boxShadow: '0 24px 60px rgba(19, 39, 31, 0.24)',
           border: '1px solid var(--border-light)',
           animation: 'fadeInSlide 180ms ease'
         }}
       >
-        {/* Header */}
+        {/* Sticky Modal Header */}
         <div style={{
           padding: '18px 24px',
           borderBottom: '1px solid var(--border-light)',
           display: 'flex',
           justifyContent: 'space-between',
-          alignItems: 'center'
+          alignItems: 'center',
+          flexShrink: 0,
+          backgroundColor: '#FFFFFF'
         }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
             <BrandLogo size="sm" showTagline={false} />
             <span style={{ color: 'var(--border-light)' }}>|</span>
-            <h3 style={{ fontSize: '17px', fontWeight: 800, color: 'var(--forest-900)' }}>
+            <h3 style={{ fontSize: '17px', fontWeight: 800, color: 'var(--forest-900)', margin: 0 }}>
               {getActionHeading()}
             </h3>
           </div>
 
           <button 
             type="button"
-            onClick={onClose}
+            onClick={handleClose}
             aria-label={t('common.close', 'Close')}
             style={{
               width: '32px',
@@ -223,8 +263,8 @@ export default function UserActionModal({ activeAction, onClose }) {
           </button>
         </div>
 
-        {/* Content based on selected menu item */}
-        <div style={{ padding: '24px' }}>
+        {/* Scrollable Content Body */}
+        <div style={{ padding: '24px', overflowY: 'auto', flex: 1 }}>
           
           {(isProfile || isDefault) && (
             <div>
@@ -334,10 +374,10 @@ export default function UserActionModal({ activeAction, onClose }) {
                         key={l.code}
                         type="button"
                         onClick={() => {
+                          changeLanguage(l.code);
                           authAPI.updatePreferredLanguage(l.code).catch(() => {});
-                          window.location.reload();
                         }}
-                        className={`btn btn-sm ${currentUser?.preferredLanguage === l.code ? 'btn-primary' : 'btn-outline'}`}
+                        className={`btn btn-sm ${currentLang === l.code ? 'btn-primary' : 'btn-outline'}`}
                         style={{ fontSize: '12px', padding: '6px 12px' }}
                       >
                         {l.label}
@@ -357,7 +397,7 @@ export default function UserActionModal({ activeAction, onClose }) {
                   <button
                     type="button"
                     onClick={() => {
-                      onClose();
+                      handleClose();
                       navigate('/change-password');
                     }}
                     className="btn btn-outline btn-sm"
@@ -371,10 +411,10 @@ export default function UserActionModal({ activeAction, onClose }) {
                 {/* Privacy & Data */}
                 <div style={{ paddingBottom: '14px', borderBottom: '1px solid var(--border-light)' }}>
                   <label style={{ fontSize: '13.5px', fontWeight: 700, color: 'var(--forest-900)', display: 'block', marginBottom: '4px' }}>
-                    {t('userActions.downloadTitle', 'Data & Privacy Export')}
+                    {t('userActions.downloadTitle', 'Download My Account Data')}
                   </label>
                   <p style={{ fontSize: '12px', color: 'var(--text-secondary)', marginBottom: '10px' }}>
-                    {t('userActions.downloadDesc', 'Request a complete JSON archive of your personal profile, booking history, submitted reviews, and support tickets.')}
+                    {t('userActions.downloadDesc', 'Download a copy of your profile details, booking history, reviews, and support messages.')}
                   </p>
                   <button
                     type="button"
@@ -384,7 +424,7 @@ export default function UserActionModal({ activeAction, onClose }) {
                     style={{ fontSize: '12.5px', display: 'inline-flex', alignItems: 'center', gap: '6px' }}
                   >
                     <Download size={14} />
-                    <span>{downloading ? t('common.loading', 'Loading...') : t('userActions.downloadBtn', 'Download JSON Data Export')}</span>
+                    <span>{downloading ? t('common.loading', 'Loading...') : t('userActions.downloadBtn', 'Download My Data File')}</span>
                   </button>
                 </div>
 
@@ -456,7 +496,7 @@ export default function UserActionModal({ activeAction, onClose }) {
                 {t('userActions.downloadTitle', 'Download My Data')}
               </h4>
               <p style={{ fontSize: '13.5px', color: 'var(--text-secondary)', marginBottom: '20px', lineHeight: 1.5 }}>
-                {t('userActions.downloadDesc', 'Request a complete JSON archive of your personal profile, booking history, submitted reviews, and support tickets.')}
+                {t('userActions.downloadDesc', 'Download a copy of your profile details, booking history, reviews, and support messages.')}
               </p>
               <button
                 type="button"
@@ -465,7 +505,7 @@ export default function UserActionModal({ activeAction, onClose }) {
                 disabled={downloading}
                 style={{ width: '100%', padding: '10px', justifyContent: 'center' }}
               >
-                {downloading ? t('common.loading', 'Loading...') : t('userActions.downloadBtn', 'Download JSON Data Export')}
+                {downloading ? t('common.loading', 'Loading...') : t('userActions.downloadBtn', 'Download My Data File')}
               </button>
             </div>
           )}
@@ -503,7 +543,7 @@ export default function UserActionModal({ activeAction, onClose }) {
                 <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontWeight: 700, marginBottom: '4px' }}>
                   <AlertTriangle size={15} /> {t('userActions.deleteTitle', 'Delete Account')}
                 </div>
-                {t('userActions.deleteWarning', 'Account deletion is irreversible. Your personal contact details and KYC documents will be permanently anonymized. Accounting records are retained for compliance.')}
+                {t('userActions.deleteWarning', 'Account deletion is permanent. Your personal contact details and ID verification documents will be permanently removed. Billing records are kept as required by law.')}
               </div>
 
               {deleteError && (
@@ -555,7 +595,7 @@ export default function UserActionModal({ activeAction, onClose }) {
                     <button
                       type="button"
                       className="btn btn-secondary"
-                      onClick={onClose}
+                      onClick={handleClose}
                       style={{ flex: 1, justifyContent: 'center' }}
                     >
                       {t('common.cancel', 'Cancel')}
@@ -609,7 +649,7 @@ export default function UserActionModal({ activeAction, onClose }) {
                 {t('auth.loginSubtitle', 'Are you sure you want to sign out?')}
               </p>
               <div style={{ display: 'flex', gap: '10px' }}>
-                <button type="button" className="btn btn-outline" onClick={onClose} style={{ flex: 1, justifyContent: 'center' }}>
+                <button type="button" className="btn btn-outline" onClick={handleClose} style={{ flex: 1, justifyContent: 'center' }}>
                   {t('common.cancel', 'Cancel')}
                 </button>
                 <button 
@@ -626,7 +666,7 @@ export default function UserActionModal({ activeAction, onClose }) {
 
           {!isSignOut && (
             <div style={{ marginTop: '24px', paddingTop: '16px', borderTop: '1px solid var(--border-light)', textAlign: 'right' }}>
-              <button type="button" className="btn btn-primary btn-sm" onClick={onClose}>
+              <button type="button" className="btn btn-primary btn-sm" onClick={handleClose}>
                 {t('common.close', 'Close')}
               </button>
             </div>
@@ -634,6 +674,7 @@ export default function UserActionModal({ activeAction, onClose }) {
 
         </div>
       </div>
-    </div>
+    </div>,
+    document.body
   );
 }

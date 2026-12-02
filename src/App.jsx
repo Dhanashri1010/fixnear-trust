@@ -5,7 +5,7 @@
 
 import React, { Suspense, lazy, useState } from 'react';
 import { BrowserRouter, Routes, Route, Navigate, useLocation } from 'react-router-dom';
-import { AuthProvider } from './context/AuthContext';
+import { AuthProvider, useAuth } from './context/AuthContext';
 import { ToastProvider } from './context/ToastContext';
 import { LanguageProvider } from './context/LanguageContext';
 import { t } from './i18n/translations';
@@ -50,6 +50,7 @@ const PrivacyPage = lazy(() => import('./pages/customer/PrivacyPage'));
 const RefundPolicyPage = lazy(() => import('./pages/customer/RefundPolicyPage'));
 
 // Auth Pages (Lazy loaded)
+const PortalSelectionPage = lazy(() => import('./pages/auth/PortalSelectionPage'));
 const LoginPage = lazy(() => import('./pages/auth/LoginPage'));
 const SignUpPage = lazy(() => import('./pages/auth/SignUpPage'));
 const ResetPasswordPage = lazy(() => import('./pages/auth/ResetPasswordPage'));
@@ -68,46 +69,61 @@ const AdminLoginPage = lazy(() => import('./pages/admin/AdminLoginPage'));
 // Fallback Page
 const NotFoundPage = lazy(() => import('./pages/NotFoundPage'));
 
+// Login-First Root Gateway (/)
+function RootEntry() {
+  const { currentUser, role, loading } = useAuth();
+  if (loading) return <PageLoadingFallback />;
+  if (!currentUser) return <PortalSelectionPage />;
+  if (role === 'admin') return <Navigate to="/admin" replace />;
+  if (role === 'provider') return <Navigate to="/provider/dashboard" replace />;
+  return <HomePage />;
+}
+
 function AppLayout() {
   const location = useLocation();
+  const { currentUser, role } = useAuth();
   const [isBookingModalOpen, setIsBookingModalOpen] = useState(false);
   const [bookingModalService, setBookingModalService] = useState(null);
   const [activeUserAction, setActiveUserAction] = useState(null);
 
   const isAdminLogin = location.pathname === '/admin/login';
-  const isAuthPage = location.pathname === '/login' || location.pathname === '/signup' || location.pathname === '/reset-password' || isAdminLogin;
-  const isDashboard = location.pathname.startsWith('/admin') || location.pathname.startsWith('/provider');
+  const isProviderLogin = location.pathname === '/provider/login';
+  const isGuestRoot = !currentUser && location.pathname === '/';
+  const isAuthPage = location.pathname === '/login' || location.pathname === '/signup' || location.pathname === '/reset-password' || isAdminLogin || isProviderLogin || isGuestRoot;
+  const isAdminRoute = location.pathname.startsWith('/admin');
+  const isProviderDashboard = location.pathname === '/provider' || location.pathname === '/provider/dashboard';
+  const isDashboard = isAdminRoute || location.pathname.startsWith('/provider');
 
   return (
-    <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column', backgroundColor: 'var(--bg-warm)', position: 'relative' }}>
+    <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column', background: 'var(--bg-canvas)', backgroundColor: 'var(--bg-warm)', position: 'relative' }}>
       
       {/* Subtle architectural & home-service animated canvas behind all content */}
       <AnimatedBackground intensity={isDashboard ? 'subtle' : 'normal'} />
 
       <div style={{ position: 'relative', zIndex: 1, display: 'flex', flexDirection: 'column', flex: 1 }}>
-        {/* Universal Top Navigation - hidden on admin login */}
-        {!isAdminLogin && <Navbar />}
+        {/* Role-Isolated Top Navigation - hidden on portal selection, auth screens, Admin Console, and Partner Sidebar Dashboard */}
+        {!isAuthPage && !isAdminRoute && !isProviderDashboard && <Navbar />}
 
         {/* Main View Router with Suspense */}
-        <main style={{ flex: 1, paddingBottom: '80px' }}>
+        <main style={{ flex: 1, paddingBottom: (isAuthPage || isAdminRoute || isProviderDashboard) ? '0px' : '80px' }}>
         <Suspense fallback={<PageLoadingFallback />}>
           <Routes>
-            {/* Customer Public & In-Service Routes */}
-            <Route path="/" element={<HomePage />} />
-            <Route path="/services" element={<CatalogPage />} />
+            {/* Root Entry & Customer Protected Routes */}
+            <Route path="/" element={<RootEntry />} />
+            <Route path="/services" element={<ProtectedRoute allowedRoles={['customer']}><CatalogPage /></ProtectedRoute>} />
             <Route path="/catalog" element={<Navigate to="/services" replace />} />
-            <Route path="/search" element={<SearchPage />} />
-            <Route path="/technician/:id" element={<TechnicianProfilePageWrapper />} />
-            <Route path="/book" element={<BookingPage />} />
-            <Route path="/track" element={<TrackingPage />} />
-            <Route path="/track/:id" element={<TrackingPage />} />
-            <Route path="/quote" element={<QuotationPage />} />
-            <Route path="/quote/:id" element={<QuotationPage />} />
-            <Route path="/invoice" element={<InvoicePage />} />
-            <Route path="/invoice/:id" element={<InvoicePage />} />
-            <Route path="/bookings" element={<MyBookingsPage />} />
-            <Route path="/my-bookings" element={<MyBookingsPage />} />
-            <Route path="/support" element={<SupportPage />} />
+            <Route path="/search" element={<ProtectedRoute allowedRoles={['customer']}><SearchPage /></ProtectedRoute>} />
+            <Route path="/technician/:id" element={<ProtectedRoute allowedRoles={['customer']}><TechnicianProfilePageWrapper /></ProtectedRoute>} />
+            <Route path="/book" element={<ProtectedRoute allowedRoles={['customer']}><BookingPage /></ProtectedRoute>} />
+            <Route path="/track" element={<ProtectedRoute allowedRoles={['customer']}><TrackingPage /></ProtectedRoute>} />
+            <Route path="/track/:id" element={<ProtectedRoute allowedRoles={['customer']}><TrackingPage /></ProtectedRoute>} />
+            <Route path="/quote" element={<ProtectedRoute allowedRoles={['customer']}><QuotationPage /></ProtectedRoute>} />
+            <Route path="/quote/:id" element={<ProtectedRoute allowedRoles={['customer']}><QuotationPage /></ProtectedRoute>} />
+            <Route path="/invoice" element={<ProtectedRoute allowedRoles={['customer']}><InvoicePage /></ProtectedRoute>} />
+            <Route path="/invoice/:id" element={<ProtectedRoute allowedRoles={['customer']}><InvoicePage /></ProtectedRoute>} />
+            <Route path="/bookings" element={<ProtectedRoute allowedRoles={['customer']}><MyBookingsPage /></ProtectedRoute>} />
+            <Route path="/my-bookings" element={<ProtectedRoute allowedRoles={['customer']}><MyBookingsPage /></ProtectedRoute>} />
+            <Route path="/support" element={<ProtectedRoute allowedRoles={['customer']}><SupportPage /></ProtectedRoute>} />
             
             {/* Legal and Policy Routes */}
             <Route path="/terms" element={<TermsPage />} />
@@ -129,9 +145,9 @@ function AppLayout() {
 
             {/* Service Provider Portal Routes */}
             <Route path="/provider/login" element={<ProviderLoginPage />} />
-            <Route path="/provider/register" element={<ProviderRegisterPage />} />
-            <Route path="/provider/test" element={<ProviderSkillTestPage />} />
-            <Route path="/provider/test/:categoryId" element={<ProviderSkillTestPage />} />
+            <Route path="/provider/register" element={<ProtectedRoute allowedRoles={['provider']}><ProviderRegisterPage /></ProtectedRoute>} />
+            <Route path="/provider/test" element={<ProtectedRoute allowedRoles={['provider']}><ProviderSkillTestPage /></ProtectedRoute>} />
+            <Route path="/provider/test/:categoryId" element={<ProtectedRoute allowedRoles={['provider']}><ProviderSkillTestPage /></ProtectedRoute>} />
             <Route 
               path="/provider" 
               element={
@@ -178,12 +194,14 @@ function AppLayout() {
         {!isAuthPage && !isDashboard && <Footer />}
       </div>
 
-      {/* Interactive Booking Drawer / Modal */}
-      <BookingDrawerModal 
-        isOpen={isBookingModalOpen}
-        service={bookingModalService}
-        onClose={() => setIsBookingModalOpen(false)}
-      />
+      {/* Interactive Booking Drawer / Modal (Customer-only) */}
+      {currentUser && role === 'customer' && (
+        <BookingDrawerModal 
+          isOpen={isBookingModalOpen}
+          service={bookingModalService}
+          onClose={() => setIsBookingModalOpen(false)}
+        />
+      )}
 
       {/* Account Menu Views Modal */}
       <UserActionModal 

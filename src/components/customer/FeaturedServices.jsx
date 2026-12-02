@@ -1,11 +1,13 @@
 import React, { useState, useEffect } from 'react';
-import { 
-  Star, 
-  Clock, 
-  CheckCircle2, 
+import {
+  Star,
+  Clock,
+  CheckCircle2,
   ArrowRight,
   Wrench,
-  AlertCircle
+  AlertCircle,
+  ChevronDown,
+  ChevronUp
 } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { servicesAPI } from '../../services/api';
@@ -14,9 +16,11 @@ import { useLanguage } from '../../context/LanguageContext';
 export default function FeaturedServices({ selectedCategoryId, onOpenBookingModal }) {
   const navigate = useNavigate();
   const [services, setServices] = useState([]);
+  const [showAll, setShowAll] = useState(false);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
   const { t } = useLanguage();
+  const INITIAL_LIMIT = 3;
 
   useEffect(() => {
     let isMounted = true;
@@ -54,9 +58,9 @@ export default function FeaturedServices({ selectedCategoryId, onOpenBookingModa
   };
 
   return (
-    <section className="section-spacing" style={{ backgroundColor: 'rgba(255, 255, 255, 0.86)', borderTop: '1px solid var(--border-light)' }}>
+    <section className="section-spacing" style={{ backgroundColor: 'rgba(247, 243, 234, 0.72)', borderTop: '1px solid var(--border-light)' }}>
       <div className="container">
-        
+
         {/* Section Header */}
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', marginBottom: '40px', flexWrap: 'wrap', gap: '20px' }}>
           <div>
@@ -113,10 +117,10 @@ export default function FeaturedServices({ selectedCategoryId, onOpenBookingModa
             gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))',
             gap: '28px'
           }}>
-            {services.map((service) => {
+            {services.length > 0 && (showAll ? services : services.slice(0, INITIAL_LIMIT)).map((service) => {
               const serviceKey = service.serviceId || service._id;
               return (
-                <div 
+                <div
                   key={serviceKey}
                   className="card card-hover"
                   style={{
@@ -129,9 +133,9 @@ export default function FeaturedServices({ selectedCategoryId, onOpenBookingModa
                   {/* Image & Badges */}
                   <div style={{ position: 'relative', height: '180px', width: '100%', overflow: 'hidden', backgroundColor: 'var(--forest-50)' }}>
                     {service.image ? (
-                      <img 
-                        src={service.image} 
-                        alt={service.title} 
+                      <img
+                        src={service.image}
+                        alt={service.title}
                         style={{ width: '100%', height: '100%', objectFit: 'cover' }}
                       />
                     ) : (
@@ -159,7 +163,7 @@ export default function FeaturedServices({ selectedCategoryId, onOpenBookingModa
                       position: 'absolute',
                       bottom: '12px',
                       right: '12px',
-                      backgroundColor: 'rgba(30, 58, 47, 0.92)',
+                      backgroundColor: 'rgba(20, 45, 73, 0.92)',
                       color: '#FFFFFF',
                       padding: '4px 10px',
                       borderRadius: 'var(--radius-full)',
@@ -176,7 +180,7 @@ export default function FeaturedServices({ selectedCategoryId, onOpenBookingModa
 
                   {/* Card Body */}
                   <div style={{ padding: '20px', display: 'flex', flexDirection: 'column', flex: 1 }}>
-                    
+
                     {/* Rating & Reviews */}
                     <div style={{ display: 'flex', alignItems: 'center', gap: '6px', marginBottom: '8px' }}>
                       <Star size={15} color="#F59E0B" fill="#F59E0B" />
@@ -226,7 +230,7 @@ export default function FeaturedServices({ selectedCategoryId, onOpenBookingModa
                       </div>
 
                       {/* Booking Action */}
-                      <button 
+                      <button
                         className="btn btn-primary btn-sm"
                         onClick={() => handleBook(service)}
                       >
@@ -240,6 +244,32 @@ export default function FeaturedServices({ selectedCategoryId, onOpenBookingModa
                 </div>
               );
             })}
+          </div>
+        )}
+
+        {!loading && !error && services.length > INITIAL_LIMIT && (
+          <div style={{ display: 'flex', justifyContent: 'center', marginTop: '36px' }}>
+            <button
+              type="button"
+              className="btn btn-outline btn-md"
+              onClick={() => setShowAll((prev) => !prev)}
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '8px',
+                padding: '10px 24px',
+                borderRadius: 'var(--radius-full)',
+                fontWeight: 700,
+                backgroundColor: '#FFFFFF'
+              }}
+            >
+              <span>
+                {showAll
+                  ? t('home.showLess', 'Show Less')
+                  : `${t('home.seeMoreServices', 'See More Services')} (${services.length - INITIAL_LIMIT})`}
+              </span>
+              {showAll ? <ChevronUp size={16} /> : <ChevronDown size={16} />}
+            </button>
           </div>
         )}
 

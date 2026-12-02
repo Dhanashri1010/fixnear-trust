@@ -81,30 +81,18 @@ export default function ProtectedRoute({ allowedRoles, children }) {
           </p>
 
           <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
-            {isAdminRoute ? (
-              <Link to="/admin/login" className="btn btn-primary" style={{ width: '100%', justifyContent: 'center' }}>
-                <LogIn size={16} />
-                <span>{t('admin.staffSignIn', 'Sign in as Administrator')}</span>
+            {role === 'admin' ? (
+              <Link to="/admin" className="btn btn-primary" style={{ width: '100%', justifyContent: 'center' }}>
+                <ArrowLeft size={16} />
+                <span>{t('admin.returnToOps', 'Return to Central Operations')}</span>
               </Link>
-            ) : isProviderRoute ? (
-              <Link to="/provider/login" className="btn btn-primary" style={{ width: '100%', justifyContent: 'center' }}>
-                <LogIn size={16} />
-                <span>{t('providerAuth.signInPartner', 'Sign in to Partner Desk')}</span>
-              </Link>
-            ) : (
-              <Link to="/login" className="btn btn-outline" style={{ width: '100%', justifyContent: 'center' }}>
-                <LogIn size={16} />
-                <span>{t('common.signInAuthorized', 'Sign in with Authorized Account')}</span>
-              </Link>
-            )}
-
-            {role === 'provider' ? (
-              <Link to="/provider/dashboard" className="btn btn-secondary" style={{ width: '100%', justifyContent: 'center' }}>
+            ) : role === 'provider' ? (
+              <Link to="/provider/dashboard" className="btn btn-primary" style={{ width: '100%', justifyContent: 'center' }}>
                 <ArrowLeft size={16} />
                 <span>{t('providerDashboard.backToDashboard', 'Return to Partner Desk')}</span>
               </Link>
             ) : (
-              <Link to="/" className="btn btn-secondary" style={{ width: '100%', justifyContent: 'center' }}>
+              <Link to="/" className="btn btn-primary" style={{ width: '100%', justifyContent: 'center' }}>
                 <ArrowLeft size={16} />
                 <span>{t('common.backToHome', 'Return to Home')}</span>
               </Link>

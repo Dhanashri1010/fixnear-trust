@@ -133,7 +133,7 @@ export const register = async (req, res) => {
 // Login
 export const login = async (req, res) => {
   try {
-    const { email, password } = req.body;
+    const { email, password, portalRole } = req.body;
 
     if (!email || !password) {
       return res.status(400).json({
@@ -166,6 +166,20 @@ export const login = async (req, res) => {
         success: false,
         code: 'ACCOUNT_BLOCKED',
         message: 'Your account has been suspended by administration.',
+      });
+    }
+
+    // Enforce strict portal role matching when portalRole is specified by client portal
+    if (portalRole && user.role !== portalRole) {
+      return res.status(403).json({
+        success: false,
+        code: 'PORTAL_ROLE_MISMATCH',
+        message:
+          portalRole === 'admin'
+            ? 'Access denied. Administrator privileges required.'
+            : portalRole === 'provider'
+            ? 'Access denied. This portal is reserved for Service Provider accounts.'
+            : 'Access denied. Please sign in through the portal matching your account role.',
       });
     }
 

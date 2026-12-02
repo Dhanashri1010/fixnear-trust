@@ -239,8 +239,8 @@ table th {
   text-transform: uppercase;
   letter-spacing: 0.05em;
   color: #475569;
-  background-color: #F8FAFC;
-  border-bottom: 1.5px solid #E2E8F0;
+  background-color: #F4F7FA;
+  border-bottom: 1.5px solid #DCE6EF;
 }
 
 table td {
@@ -274,8 +274,8 @@ textarea {
 }
 
 .focus\:ring-2:focus {
-  box-shadow: 0 0 0 2px rgba(36, 74, 58, 0.25);
-  border-color: #244A3A !important;
+  box-shadow: 0 0 0 2px rgba(20, 45, 73, 0.22);
+  border-color: #142D49 !important;
 }
 
 .outline-none {

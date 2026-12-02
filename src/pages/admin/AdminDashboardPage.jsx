@@ -2,8 +2,7 @@ import React, { useEffect } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
 import { useLanguage } from '../../context/LanguageContext';
-import { Shield, LogOut } from 'lucide-react';
-import BrandLogo from '../../components/common/BrandLogo';
+import { Shield } from 'lucide-react';
 
 // Admin Sub-Components (12 Complete Real MongoDB Desks)
 import AdminNavbar from '../../components/admin/AdminNavbar';
@@ -66,89 +65,80 @@ export default function AdminDashboardPage() {
   };
 
   return (
-    <div style={{ backgroundColor: 'transparent', minHeight: '100vh', padding: '32px 20px 80px 20px' }}>
-      <div style={{ maxWidth: '1360px', margin: '0 auto' }}>
-        
-        {/* Top Header Card */}
-        <div style={{
-          backgroundColor: '#FFFFFF',
-          borderRadius: '18px',
-          padding: '22px 28px',
-          boxShadow: '0 1px 4px rgba(22, 44, 35, 0.05)',
-          border: '1px solid #DCE4DF',
-          marginBottom: '20px',
-          display: 'flex',
-          justifyContent: 'space-between',
-          alignItems: 'center',
-          flexWrap: 'wrap',
-          gap: '16px',
-        }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '16px', flexWrap: 'wrap' }}>
-            <BrandLogo to="/admin" size="md" showTagline={false} />
-            <div style={{ width: '1px', height: '38px', backgroundColor: '#DCE4DF' }} className="nav-desktop-links" />
+    <div className="fn-portal-shell">
+      {/* Left Midnight Navy Administration Sidebar */}
+      <AdminNavbar onLogout={async () => { await logOut('/'); }} />
+
+      {/* Main Warm Ivory Administration Workspace */}
+      <div className="fn-portal-main">
+        <div style={{ maxWidth: '1280px', margin: '0 auto' }}>
+
+          {/* Top Midnight Navy Administration Command Header */}
+          <div style={{
+            background: 'linear-gradient(135deg, #0D2035 0%, #142D49 65%, #1D3E63 100%)',
+            borderRadius: '18px',
+            padding: '22px 26px',
+            boxShadow: 'var(--shadow-md)',
+            border: '1.5px solid rgba(213, 163, 77, 0.35)',
+            marginBottom: '22px',
+            display: 'flex',
+            justifyContent: 'space-between',
+            alignItems: 'center',
+            flexWrap: 'wrap',
+            gap: '16px',
+            color: '#F7F3EA'
+          }}>
             <div>
               <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap' }}>
-                <h1 style={{ fontSize: '20px', fontWeight: 800, color: 'var(--forest-900, #13271F)', margin: 0 }}>
-                  {currentUser?.name || t('admin.deskTitle')}
+                <h1 style={{ fontSize: '23px', fontWeight: 800, color: '#FFFFFF', margin: 0 }}>
+                  {t('admin.deskTitle', 'Administration Dashboard')}
                 </h1>
                 <span style={{
-                  padding: '3px 10px',
+                  padding: '4px 12px',
                   borderRadius: '9999px',
+                  backgroundColor: 'rgba(213, 163, 77, 0.18)',
+                  border: '1px solid rgba(213, 163, 77, 0.45)',
+                  color: '#E2B86B',
                   fontSize: '11px',
                   fontWeight: 700,
-                  backgroundColor: 'var(--forest-100, #E8F0EA)',
-                  color: 'var(--forest-800, #1B382C)',
-                  border: '1px solid var(--forest-200, #C8DDD0)',
                   textTransform: 'uppercase',
                   letterSpacing: '0.04em',
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '5px'
                 }}>
+                  <Shield size={12} />
                   {t('admin.centralOps')}
                 </span>
               </div>
-              <p style={{ fontSize: '13px', color: 'var(--text-muted, #73827A)', marginTop: '4px', margin: 0 }}>
+              <p style={{ fontSize: '13px', color: '#DCE6EF', marginTop: '5px', marginBottom: 0 }}>
                 {t('admin.governanceTitle')}
               </p>
             </div>
+
+            <div style={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: '8px',
+              padding: '8px 14px',
+              borderRadius: '12px',
+              backgroundColor: 'rgba(255, 255, 255, 0.08)',
+              border: '1px solid rgba(220, 230, 239, 0.2)',
+              fontSize: '13px',
+              fontWeight: 700,
+              color: '#F7F3EA'
+            }}>
+              <Shield size={15} color="#D5A34D" />
+              <span>{currentUser?.name || t('roles.admin', 'Administrator')}</span>
+            </div>
           </div>
 
-          <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-            <button 
-              type="button" 
-              onClick={async () => {
-                await logOut();
-                navigate('/admin/login');
-              }} 
-              style={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '6px',
-                padding: '9px 16px',
-                borderRadius: '10px',
-                fontSize: '13px',
-                fontWeight: 600,
-                border: '1px solid #FECDD3',
-                color: '#E11D48',
-                backgroundColor: '#FFF1F2',
-                cursor: 'pointer',
-                transition: 'all 0.15s ease',
-              }}
-              onMouseEnter={(e) => { e.currentTarget.style.backgroundColor = '#FFE4E6'; }}
-              onMouseLeave={(e) => { e.currentTarget.style.backgroundColor = '#FFF1F2'; }}
-            >
-              <LogOut size={15} />
-              <span>{t('admin.signOut')}</span>
-            </button>
+          {/* Dynamic Desk Workspace */}
+          <div>
+            {renderActiveDesk()}
           </div>
+
         </div>
-
-        {/* 12-Desk Sub-Navigation */}
-        <AdminNavbar />
-
-        {/* Dynamic Desk Workspace */}
-        <div style={{ marginTop: '20px' }}>
-          {renderActiveDesk()}
-        </div>
-
       </div>
     </div>
   );

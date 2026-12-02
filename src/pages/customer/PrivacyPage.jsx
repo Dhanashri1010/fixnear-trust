@@ -10,9 +10,9 @@ export default function PrivacyPage() {
   return (
     <div style={{ backgroundColor: 'transparent', minHeight: '85vh', padding: '36px 0 72px 0' }}>
       <div className="container" style={{ maxWidth: '800px' }}>
-        
+
         {/* Breadcrumb */}
-        <nav 
+        <nav
           aria-label="Breadcrumbs"
           style={{
             display: 'flex',
@@ -23,7 +23,7 @@ export default function PrivacyPage() {
             marginBottom: '24px'
           }}
         >
-          <button 
+          <button
             type="button"
             onClick={() => navigate('/')}
             style={{ display: 'flex', alignItems: 'center', gap: '4px', color: 'var(--forest-700)', fontWeight: 600, background: 'none' }}
@@ -73,7 +73,7 @@ export default function PrivacyPage() {
             {t('legal.section1Privacy', '1. Data Collection: We collect only information required for booking fulfillment, security verification, and accounting.')}
           </h2>
           <p style={{ marginBottom: '20px' }}>
-            {t('userActions.downloadDesc', 'Request a complete JSON archive of your personal profile, booking history, submitted reviews, and support tickets.')}
+            {t('userActions.downloadDesc', 'Download a copy of your profile details, booking history, reviews, and support messages.')}
           </p>
 
           <h2 style={{ fontSize: '18px', fontWeight: 800, color: 'var(--forest-900)', marginBottom: '10px' }}>
@@ -87,7 +87,7 @@ export default function PrivacyPage() {
             {t('userActions.deleteTitle', 'Delete My Account')}
           </h2>
           <p style={{ marginBottom: '20px' }}>
-            {t('userActions.deleteWarning', 'Account deletion is irreversible. Your personal contact details and KYC documents will be permanently anonymized.')}
+            {t('userActions.deleteWarning', 'Account deletion is permanent. Your personal contact details and ID verification documents will be permanently removed.')}
           </p>
         </div>
 
