@@ -46,9 +46,10 @@ export default function HeroSection({ onSearch, onSelectCategory, onOpenBookingM
 
   return (
     <section style={{ 
-      backgroundColor: 'var(--bg-warm)', 
+      backgroundColor: 'transparent', 
       padding: '56px 0 64px 0',
-      borderBottom: '1px solid var(--border-light)'
+      borderBottom: '1px solid var(--border-light)',
+      position: 'relative'
     }}>
       <div className="container">
         <div className="hero-grid">

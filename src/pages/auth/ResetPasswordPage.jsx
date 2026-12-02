@@ -4,6 +4,7 @@ import { ShieldCheck, Lock, Mail, CheckCircle2, AlertCircle, ArrowRight, Globe }
 import { authAPI } from '../../services/api';
 import { useToast } from '../../context/ToastContext';
 import { useLanguage } from '../../context/LanguageContext';
+import BrandLogo from '../../components/common/BrandLogo';
 
 export default function ResetPasswordPage() {
   const [searchParams] = useSearchParams();
@@ -75,7 +76,7 @@ export default function ResetPasswordPage() {
   };
 
   return (
-    <div style={{ minHeight: '80vh', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '32px 16px', backgroundColor: 'var(--bg-warm)' }}>
+    <div style={{ minHeight: '80vh', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '32px 16px', backgroundColor: 'transparent' }}>
       <div
         className="card"
         style={{
@@ -117,20 +118,8 @@ export default function ResetPasswordPage() {
         </div>
 
         <div style={{ textAlign: 'center', marginBottom: '24px' }}>
-          <div
-            style={{
-              width: '48px',
-              height: '48px',
-              borderRadius: '14px',
-              backgroundColor: 'var(--forest-50)',
-              color: 'var(--forest-700)',
-              display: 'inline-flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              marginBottom: '14px',
-            }}
-          >
-            <ShieldCheck size={26} />
+          <div style={{ display: 'flex', justifyContent: 'center', marginBottom: '14px' }}>
+            <BrandLogo to="/" size="md" showTagline={false} centered />
           </div>
           <h1 style={{ fontSize: '22px', fontWeight: 800, color: 'var(--forest-900)', marginBottom: '6px' }}>
             {token ? t('resetPassword.resetTitle', 'Set New Password') : t('resetPassword.forgotTitle', 'Forgot Your Password?')}

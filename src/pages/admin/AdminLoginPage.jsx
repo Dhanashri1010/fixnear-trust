@@ -9,6 +9,7 @@ import { useAuth } from '../../context/AuthContext';
 import { useToast } from '../../context/ToastContext';
 import { useLanguage } from '../../context/LanguageContext';
 import { Shield, Lock, Mail, ArrowRight, AlertCircle, ArrowLeft } from 'lucide-react';
+import BrandLogo from '../../components/common/BrandLogo';
 
 export default function AdminLoginPage() {
   const navigate = useNavigate();
@@ -60,7 +61,7 @@ export default function AdminLoginPage() {
       alignItems: 'center',
       justifyContent: 'center',
       padding: '40px 16px',
-      backgroundColor: 'var(--bg-warm, #F7F9F7)'
+      backgroundColor: 'transparent'
     }}>
       <div style={{
         width: '100%',
@@ -72,21 +73,16 @@ export default function AdminLoginPage() {
         boxShadow: 'var(--shadow-lg, 0 10px 28px rgba(32, 43, 36, 0.08))'
       }}>
         <div style={{ textAlign: 'center', marginBottom: '22px' }}>
-          <div style={{
-            width: '56px',
-            height: '56px',
-            borderRadius: '16px',
-            backgroundColor: '#DC2626',
-            color: '#FFFFFF',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            margin: '0 auto 14px auto',
-            boxShadow: '0 4px 12px rgba(220, 38, 38, 0.25)'
-          }}>
-            <Shield size={30} />
+          <div style={{ display: 'flex', justifyContent: 'center', marginBottom: '14px' }}>
+            <BrandLogo to="/" size="md" showTagline={false} centered />
           </div>
-          <h1 style={{ fontSize: '22px', fontWeight: 800, color: 'var(--forest-900, #13271F)', letterSpacing: '-0.02em' }}>
+          <div style={{ display: 'inline-flex', marginBottom: '8px' }}>
+            <span className="badge badge-forest" style={{ fontSize: '11px', letterSpacing: '0.04em', textTransform: 'uppercase' }}>
+              <Shield size={12} />
+              {t('admin.centralOps', 'Central Operations')}
+            </span>
+          </div>
+          <h1 style={{ fontSize: '21px', fontWeight: 800, color: 'var(--forest-900, #13271F)', letterSpacing: '-0.02em' }}>
             {t('admin.brandTitle', 'FixNear Administrator')}
           </h1>
           <p style={{ fontSize: '13.5px', color: 'var(--text-secondary, #718078)', marginTop: '4px' }}>
@@ -96,8 +92,8 @@ export default function AdminLoginPage() {
 
         {/* Demo Admin Auto Fill */}
         <div style={{
-          backgroundColor: '#FEF2F2',
-          border: '1px dashed #FCA5A5',
+          backgroundColor: 'var(--forest-50, #F2F7F4)',
+          border: '1px dashed var(--forest-200, #C8DDD0)',
           borderRadius: 'var(--radius-sm, 10px)',
           padding: '10px 14px',
           marginBottom: '20px',
@@ -107,10 +103,10 @@ export default function AdminLoginPage() {
           gap: '8px'
         }}>
           <div>
-            <div style={{ fontSize: '11px', fontWeight: 700, color: '#991B1B', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
+            <div style={{ fontSize: '11px', fontWeight: 700, color: 'var(--forest-800, #1B382C)', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
               {t('admin.demoAdminTitle', 'Demo Admin Account')}
             </div>
-            <div style={{ fontSize: '12px', color: '#7F1D1D', fontFamily: 'monospace', marginTop: '2px' }}>
+            <div style={{ fontSize: '12px', color: 'var(--forest-700, #244A3A)', fontFamily: 'monospace', marginTop: '2px' }}>
               {t('admin.demoAdminCreds', 'admin@fixnear.com · Password@123')}
             </div>
           </div>
@@ -120,9 +116,9 @@ export default function AdminLoginPage() {
             style={{
               fontSize: '11.5px',
               fontWeight: 700,
-              color: '#DC2626',
+              color: 'var(--forest-700, #244A3A)',
               backgroundColor: '#FFFFFF',
-              border: '1px solid #FECACA',
+              border: '1px solid var(--forest-200, #C8DDD0)',
               padding: '3px 10px',
               borderRadius: '9999px',
               cursor: 'pointer'
@@ -210,22 +206,14 @@ export default function AdminLoginPage() {
           <button
             type="submit"
             disabled={submitting}
+            className="btn btn-primary"
             style={{
               width: '100%',
               height: '48px',
-              backgroundColor: '#DC2626',
-              color: '#FFFFFF',
-              border: 'none',
-              borderRadius: 'var(--radius-sm, 10px)',
               fontSize: '15px',
               fontWeight: 700,
-              display: 'flex',
-              alignItems: 'center',
               justifyContent: 'center',
-              gap: '8px',
-              cursor: 'pointer',
-              marginTop: '8px',
-              boxShadow: '0 2px 8px rgba(220, 38, 38, 0.2)'
+              marginTop: '8px'
             }}
           >
             <span>{submitting ? t('common.loading', 'Verifying...') : t('admin.adminLoginTitle', 'Sign in to Central Ops')}</span>

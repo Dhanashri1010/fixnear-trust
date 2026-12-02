@@ -70,7 +70,7 @@ export default function TechnicianProfilePage() {
 
   if (loading) {
     return (
-      <div style={{ backgroundColor: 'var(--bg-warm)', minHeight: '80vh', padding: '80px 0', textAlign: 'center' }}>
+      <div style={{ backgroundColor: 'transparent', minHeight: '80vh', padding: '80px 0', textAlign: 'center' }}>
         <div className="container">
           <div className="spinner" style={{ margin: '0 auto 16px auto' }} />
           <p style={{ color: 'var(--text-muted)', fontSize: '15px' }}>{t('technician.findingSpecialists', 'Loading certified specialist profile...')}</p>
@@ -81,7 +81,7 @@ export default function TechnicianProfilePage() {
 
   if (error || !technician) {
     return (
-      <div style={{ backgroundColor: 'var(--bg-warm)', minHeight: '80vh', padding: '80px 0' }}>
+      <div style={{ backgroundColor: 'transparent', minHeight: '80vh', padding: '80px 0' }}>
         <div className="container" style={{ maxWidth: '520px', textAlign: 'center' }}>
           <div className="card" style={{ padding: '40px', backgroundColor: '#FFFFFF', borderRadius: 'var(--radius-lg)' }}>
             <AlertCircle size={44} color="#DC2626" style={{ margin: '0 auto 16px auto' }} />
@@ -106,7 +106,7 @@ export default function TechnicianProfilePage() {
   const displayServices = matchedServices.length > 0 ? matchedServices : services.slice(0, 4);
 
   return (
-    <div style={{ backgroundColor: 'var(--bg-warm)', minHeight: '85vh', padding: '32px 0 72px 0' }}>
+    <div style={{ backgroundColor: 'transparent', minHeight: '85vh', padding: '32px 0 72px 0' }}>
       <div className="container">
         
         {/* Breadcrumb Navigation */}

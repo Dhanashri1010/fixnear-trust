@@ -3,6 +3,7 @@ import { useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
 import { useLanguage } from '../../context/LanguageContext';
 import { Shield, LogOut } from 'lucide-react';
+import BrandLogo from '../../components/common/BrandLogo';
 
 // Admin Sub-Components (12 Complete Real MongoDB Desks)
 import AdminNavbar from '../../components/admin/AdminNavbar';
@@ -65,7 +66,7 @@ export default function AdminDashboardPage() {
   };
 
   return (
-    <div style={{ backgroundColor: '#F0F4F2', minHeight: '100vh', padding: '32px 20px 80px 20px' }}>
+    <div style={{ backgroundColor: 'transparent', minHeight: '100vh', padding: '32px 20px 80px 20px' }}>
       <div style={{ maxWidth: '1360px', margin: '0 auto' }}>
         
         {/* Top Header Card */}
@@ -82,24 +83,12 @@ export default function AdminDashboardPage() {
           flexWrap: 'wrap',
           gap: '16px',
         }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
-            <div style={{
-              width: '52px',
-              height: '52px',
-              borderRadius: '14px',
-              backgroundColor: 'var(--forest-900, #0E1B15)',
-              color: '#FFFFFF',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              boxShadow: '0 2px 6px rgba(0,0,0,0.12)',
-              flexShrink: 0,
-            }}>
-              <Shield size={26} color="#60A5FA" />
-            </div>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '16px', flexWrap: 'wrap' }}>
+            <BrandLogo to="/admin" size="md" showTagline={false} />
+            <div style={{ width: '1px', height: '38px', backgroundColor: '#DCE4DF' }} className="nav-desktop-links" />
             <div>
               <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap' }}>
-                <h1 style={{ fontSize: '22px', fontWeight: 800, color: 'var(--forest-900, #0E1B15)', margin: 0 }}>
+                <h1 style={{ fontSize: '20px', fontWeight: 800, color: 'var(--forest-900, #13271F)', margin: 0 }}>
                   {currentUser?.name || t('admin.deskTitle')}
                 </h1>
                 <span style={{
@@ -107,9 +96,9 @@ export default function AdminDashboardPage() {
                   borderRadius: '9999px',
                   fontSize: '11px',
                   fontWeight: 700,
-                  backgroundColor: '#FEF3C7',
-                  color: '#92400E',
-                  border: '1px solid #FDE68A',
+                  backgroundColor: 'var(--forest-100, #E8F0EA)',
+                  color: 'var(--forest-800, #1B382C)',
+                  border: '1px solid var(--forest-200, #C8DDD0)',
                   textTransform: 'uppercase',
                   letterSpacing: '0.04em',
                 }}>

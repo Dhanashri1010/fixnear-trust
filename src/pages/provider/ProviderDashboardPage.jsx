@@ -46,6 +46,7 @@ import { useAuth } from '../../context/AuthContext';
 import { useToast } from '../../context/ToastContext';
 import { useLanguage } from '../../context/LanguageContext';
 import { providersAPI, bookingsAPI, paymentsAPI, servicesAPI, notificationsAPI, authAPI, getSocket } from '../../services/api';
+import BrandLogo from '../../components/common/BrandLogo';
 
 export default function ProviderDashboardPage() {
   const navigate = useNavigate();
@@ -536,7 +537,7 @@ export default function ProviderDashboardPage() {
 
   if (loading) {
     return (
-      <div style={{ backgroundColor: 'var(--bg-warm)', minHeight: '85vh', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+      <div style={{ backgroundColor: 'transparent', minHeight: '85vh', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
         <div style={{ textAlign: 'center', color: 'var(--forest-800)' }}>
           <RefreshCw className="spinner" size={32} style={{ margin: '0 auto 12px auto' }} />
           <p style={{ fontWeight: 600 }}>{t('providerDashboard.portalLoading')}</p>
@@ -546,7 +547,7 @@ export default function ProviderDashboardPage() {
   }
 
   return (
-    <div style={{ backgroundColor: 'var(--bg-warm)', minHeight: '85vh', padding: '32px 16px 80px 16px' }}>
+    <div style={{ backgroundColor: 'transparent', minHeight: '85vh', padding: '32px 16px 80px 16px' }}>
       <div className="container" style={{ maxWidth: '1040px' }}>
         
         {/* Top Header Card */}
@@ -563,21 +564,9 @@ export default function ProviderDashboardPage() {
           flexWrap: 'wrap',
           gap: '16px'
         }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
-            <div style={{
-              width: '56px',
-              height: '56px',
-              borderRadius: '50%',
-              backgroundColor: 'var(--forest-100)',
-              color: 'var(--forest-700)',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              fontWeight: 800,
-              fontSize: '22px'
-            }}>
-              <Wrench size={26} />
-            </div>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '16px', flexWrap: 'wrap' }}>
+            <BrandLogo to="/provider/dashboard" size="md" showTagline={false} />
+            <div style={{ width: '1px', height: '38px', backgroundColor: 'var(--border-light)' }} className="nav-desktop-links" />
             <div>
               <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
                 <h1 style={{ fontSize: '22px', fontWeight: 800, color: 'var(--forest-900)' }}>

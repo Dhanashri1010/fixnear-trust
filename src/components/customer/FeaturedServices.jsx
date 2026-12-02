@@ -54,7 +54,7 @@ export default function FeaturedServices({ selectedCategoryId, onOpenBookingModa
   };
 
   return (
-    <section className="section-spacing" style={{ backgroundColor: '#FFFFFF', borderTop: '1px solid var(--border-light)' }}>
+    <section className="section-spacing" style={{ backgroundColor: 'rgba(255, 255, 255, 0.86)', borderTop: '1px solid var(--border-light)' }}>
       <div className="container">
         
         {/* Section Header */}

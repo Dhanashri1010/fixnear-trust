@@ -48,7 +48,7 @@ export default function ServiceCategories({ selectedCategoryId, onSelectCategory
   }, []);
 
   return (
-    <section id="services" className="section-spacing" style={{ backgroundColor: 'var(--bg-warm)' }}>
+    <section id="services" className="section-spacing" style={{ backgroundColor: 'transparent' }}>
       <div className="container">
         
         {/* Section Header */}

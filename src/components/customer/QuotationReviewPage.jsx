@@ -102,7 +102,7 @@ export default function QuotationReviewPage() {
 
   if (loading) {
     return (
-      <div style={{ backgroundColor: 'var(--bg-warm)', minHeight: '80vh', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+      <div style={{ backgroundColor: 'transparent', minHeight: '80vh', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
         <div style={{ textAlign: 'center', color: 'var(--text-muted)' }}>
           <Clock size={32} style={{ margin: '0 auto 12px auto', animation: 'spin 1.5s linear infinite' }} />
           <div>{t('quotation.loadingQuote')}</div>
@@ -113,7 +113,7 @@ export default function QuotationReviewPage() {
 
   if (error || !booking) {
     return (
-      <div style={{ backgroundColor: 'var(--bg-warm)', minHeight: '80vh', padding: '60px 20px', textAlign: 'center' }}>
+      <div style={{ backgroundColor: 'transparent', minHeight: '80vh', padding: '60px 20px', textAlign: 'center' }}>
         <div className="container" style={{ maxWidth: '480px' }}>
           <h2>{error || t('quotation.noQuoteFound')}</h2>
           <div style={{ marginTop: '20px' }}>
@@ -131,7 +131,7 @@ export default function QuotationReviewPage() {
   const isRejected = quote?.status === 'REJECTED';
 
   return (
-    <div style={{ backgroundColor: 'var(--bg-warm)', minHeight: '85vh', padding: '32px 0 72px 0' }}>
+    <div style={{ backgroundColor: 'transparent', minHeight: '85vh', padding: '32px 0 72px 0' }}>
       <div className="container" style={{ maxWidth: '880px' }}>
         
         {/* Breadcrumb Navigation */}

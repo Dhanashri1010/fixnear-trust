@@ -1,8 +1,8 @@
 import React from 'react';
-import { 
-  Search, 
-  UserCheck, 
-  FileCheck, 
+import {
+  Search,
+  UserCheck,
+  FileCheck,
   ShieldCheck
 } from 'lucide-react';
 import { useLanguage } from '../../context/LanguageContext';
@@ -38,9 +38,9 @@ export default function HowItWorks() {
   ];
 
   return (
-    <section className="section-spacing" style={{ backgroundColor: '#FFFFFF', borderTop: '1px solid var(--border-light)' }}>
+    <section className="section-spacing" style={{ backgroundColor: 'rgba(255, 255, 255, 0.86)', borderTop: '1px solid var(--border-light)' }}>
       <div className="container">
-        
+
         {/* Header */}
         <div style={{ textAlign: 'center', maxWidth: '640px', margin: '0 auto 48px auto' }}>
           <div style={{ display: 'inline-flex', marginBottom: '12px' }}>
@@ -66,7 +66,7 @@ export default function HowItWorks() {
           {steps.map((step, idx) => {
             const Icon = step.icon;
             return (
-              <div 
+              <div
                 key={idx}
                 style={{
                   padding: '24px',

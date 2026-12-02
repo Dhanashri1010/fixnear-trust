@@ -1,6 +1,7 @@
 import React from 'react';
 import { ShieldAlert, RefreshCw, Home } from 'lucide-react';
 import { t } from '../../i18n/translations';
+import BrandLogo from './BrandLogo';
 
 export default class ErrorBoundary extends React.Component {
   constructor(props) {
@@ -47,6 +48,9 @@ export default class ErrorBoundary extends React.Component {
             border: '1.5px solid #E6EBE7',
             textAlign: 'center'
           }}>
+            <div style={{ display: 'flex', justifyContent: 'center', marginBottom: '20px' }}>
+              <BrandLogo size="md" showTagline={false} centered />
+            </div>
             <div style={{
               width: '56px',
               height: '56px',

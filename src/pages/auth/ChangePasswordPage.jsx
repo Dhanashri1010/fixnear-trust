@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
 import { useLanguage } from '../../context/LanguageContext';
 import { authAPI } from '../../services/api';
+import BrandLogo from '../../components/common/BrandLogo';
 import { 
   KeyRound, 
   Lock, 
@@ -87,30 +88,57 @@ export default function ChangePasswordPage() {
   };
 
   return (
-    <div className="min-h-[80vh] flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8 bg-slate-50">
-      <div className="max-w-md w-full space-y-6 bg-white p-6 sm:p-8 rounded-2xl shadow-sm border border-slate-200">
+    <div style={{
+      minHeight: '80vh',
+      display: 'flex',
+      alignItems: 'center',
+      justifyContent: 'center',
+      padding: '48px 16px',
+      backgroundColor: 'transparent'
+    }}>
+      <div style={{
+        maxWidth: '460px',
+        width: '100%',
+        backgroundColor: '#FFFFFF',
+        padding: '32px 28px',
+        borderRadius: 'var(--radius-xl)',
+        boxShadow: 'var(--shadow-lg)',
+        border: '1.5px solid var(--border-light)'
+      }}>
         
         {/* Back Link (if not forced to change password) */}
         {(!user || !user.mustChangePassword) && (
           <button
             type="button"
             onClick={() => navigate(getBackPath())}
-            className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-500 hover:text-slate-800 transition-colors"
+            style={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: '6px',
+              fontSize: '12.5px',
+              fontWeight: 600,
+              color: 'var(--text-secondary)',
+              background: 'none',
+              border: 'none',
+              cursor: 'pointer',
+              marginBottom: '14px',
+              minHeight: '32px'
+            }}
           >
-            <ArrowLeft className="w-3.5 h-3.5" />
+            <ArrowLeft size={14} />
             {t('common.back', 'Back')}
           </button>
         )}
 
         {/* Header */}
-        <div className="text-center">
-          <div className="w-12 h-12 bg-blue-50 text-blue-600 rounded-2xl flex items-center justify-center mx-auto mb-3 shadow-inner">
-            <KeyRound className="w-6 h-6" />
+        <div style={{ textAlign: 'center', marginBottom: '22px' }}>
+          <div style={{ display: 'flex', justifyContent: 'center', marginBottom: '14px' }}>
+            <BrandLogo to="/" size="md" showTagline={false} centered />
           </div>
-          <h2 className="text-xl font-bold text-slate-900">
+          <h2 style={{ fontSize: '22px', fontWeight: 800, color: 'var(--forest-900)', marginBottom: '4px' }}>
             {t('changePassword.title', 'Change Your Password')}
           </h2>
-          <p className="text-xs text-slate-500 mt-1 max-w-xs mx-auto">
+          <p style={{ fontSize: '13px', color: 'var(--text-secondary)', maxWidth: '320px', margin: '0 auto' }}>
             {t('changePassword.subtitle', 'Keep your account secure. Updating your password logs out all other devices.')}
           </p>
         </div>
@@ -226,7 +254,15 @@ export default function ChangePasswordPage() {
           <button
             type="submit"
             disabled={!isFormValid || loading}
-            className="w-full mt-4 flex items-center justify-center gap-2 py-3 px-4 text-sm font-semibold text-white bg-blue-600 hover:bg-blue-700 disabled:bg-slate-300 disabled:cursor-not-allowed rounded-xl shadow-sm transition-colors min-h-[44px]"
+            className="btn btn-primary"
+            style={{
+              width: '100%',
+              marginTop: '16px',
+              padding: '12px 16px',
+              justifyContent: 'center',
+              opacity: (!isFormValid || loading) ? 0.6 : 1,
+              cursor: (!isFormValid || loading) ? 'not-allowed' : 'pointer'
+            }}
           >
             {loading ? (
               <span>{t('common.saving', 'Updating Password...')}</span>

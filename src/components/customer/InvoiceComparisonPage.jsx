@@ -22,6 +22,7 @@ import { useLanguage } from '../../context/LanguageContext';
 import { loadRazorpayScript } from '../../utils/razorpay';
 import ReviewModal from './ReviewModal';
 import DisputeModal from './DisputeModal';
+import BrandLogo from '../common/BrandLogo';
 
 export default function InvoiceComparisonPage() {
   const navigate = useNavigate();
@@ -148,7 +149,7 @@ export default function InvoiceComparisonPage() {
 
   if (loading) {
     return (
-      <div style={{ backgroundColor: 'var(--bg-warm)', minHeight: '80vh', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+      <div style={{ backgroundColor: 'transparent', minHeight: '80vh', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
         <div style={{ textAlign: 'center', color: 'var(--text-muted)' }}>
           <Clock size={32} style={{ margin: '0 auto 12px auto', animation: 'spin 1.5s linear infinite' }} />
           <div>{t('invoice.loadingInvoice')}</div>
@@ -159,7 +160,7 @@ export default function InvoiceComparisonPage() {
 
   if (error || !booking) {
     return (
-      <div style={{ backgroundColor: 'var(--bg-warm)', minHeight: '80vh', padding: '60px 20px', textAlign: 'center' }}>
+      <div style={{ backgroundColor: 'transparent', minHeight: '80vh', padding: '60px 20px', textAlign: 'center' }}>
         <div className="container" style={{ maxWidth: '480px' }}>
           <h2>{error || t('invoice.noInvoiceAvailable', 'No invoice available for this appointment')}</h2>
           <div style={{ marginTop: '20px' }}>
@@ -181,7 +182,7 @@ export default function InvoiceComparisonPage() {
   const isCompleted = booking.status === 'COMPLETED';
 
   return (
-    <div className="invoice-page" style={{ backgroundColor: 'var(--bg-warm)', minHeight: '85vh', padding: '32px 0 72px 0' }}>
+    <div className="invoice-page" style={{ backgroundColor: 'transparent', minHeight: '85vh', padding: '32px 0 72px 0' }}>
       <div className="container" style={{ maxWidth: '920px' }}>
         
         {/* Breadcrumb Navigation - hidden on print */}
@@ -226,6 +227,9 @@ export default function InvoiceComparisonPage() {
         }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: '16px' }}>
             <div>
+              <div style={{ marginBottom: '14px' }}>
+                <BrandLogo size="sm" showTagline />
+              </div>
               <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '8px' }}>
                 <span className="badge badge-forest">
                   <ShieldCheck size={13} />
@@ -285,13 +289,13 @@ export default function InvoiceComparisonPage() {
                 padding: '14px 18px',
                 borderBottom: '1px solid var(--border-light)',
                 fontSize: '14px',
-                backgroundColor: '#FAF5FF'
+                backgroundColor: 'var(--forest-50)'
               }}>
                 <div>
                   <strong>{t('invoice.approvedPartsCharges')}</strong>
                   <div style={{ fontSize: '12.5px', color: 'var(--text-muted)' }}>
                     {booking.quotation?.items?.length > 0 && (
-                      <span style={{ display: 'block', marginTop: '4px', fontSize: '12px', color: '#6B21A8' }}>
+                      <span style={{ display: 'block', marginTop: '4px', fontSize: '12px', color: 'var(--forest-700)' }}>
                         {booking.quotation.items.map(i => `${i.desc} (${formatCurrency(i.amount)})`).join(', ')}
                       </span>
                     )}

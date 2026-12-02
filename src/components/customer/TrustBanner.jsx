@@ -35,7 +35,7 @@ export default function TrustBanner() {
   ];
 
   return (
-    <section id="trust-guarantee" className="section-spacing" style={{ backgroundColor: 'var(--forest-50)' }}>
+    <section id="trust-guarantee" className="section-spacing" style={{ backgroundColor: 'rgba(232, 240, 234, 0.56)', borderTop: '1px solid var(--border-light)', borderBottom: '1px solid var(--border-light)' }}>
       <div className="container">
         
         {/* Banner Header */}

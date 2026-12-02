@@ -104,7 +104,7 @@ export default function CustomerReviews() {
   const displayedReviews = sortedReviews.slice(0, visibleCount);
 
   return (
-    <section className="section-spacing" style={{ backgroundColor: 'var(--bg-warm)' }}>
+    <section className="section-spacing" style={{ backgroundColor: 'transparent', borderTop: '1px solid var(--border-light)' }}>
       <div className="container">
         
         {/* Header with Sort Filter */}

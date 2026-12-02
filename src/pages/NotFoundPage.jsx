@@ -2,6 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { Home } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
+import BrandLogo from '../components/common/BrandLogo';
 
 export default function NotFoundPage() {
   const { t } = useLanguage();
@@ -23,6 +24,9 @@ export default function NotFoundPage() {
         boxShadow: 'var(--shadow-md)',
         border: '1px solid var(--border-light)'
       }}>
+        <div style={{ display: 'flex', justifyContent: 'center', marginBottom: '20px' }}>
+          <BrandLogo to="/" size="md" showTagline={false} centered />
+        </div>
         <div style={{
           fontSize: '64px',
           fontWeight: 900,

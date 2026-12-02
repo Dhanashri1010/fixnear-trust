@@ -21,6 +21,7 @@ import { useLanguage } from '../../context/LanguageContext';
 import AvatarDropdown from './AvatarDropdown';
 import InitialsAvatar from './InitialsAvatar';
 import UserActionModal from './UserActionModal';
+import BrandLogo from './BrandLogo';
 
 const MAJOR_CITIES = [
   'Mumbai',
@@ -88,50 +89,15 @@ export default function Navbar() {
 
   return (
     <header style={{ position: 'sticky', top: 0, zIndex: 900 }} className="glass-nav">
-      <div style={{ maxWidth: '1440px', width: '100%', margin: '0 auto', padding: '0 24px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', height: '72px', gap: '16px' }}>
+      <div className="fn-nav-inner" style={{ maxWidth: '1440px', width: '100%', margin: '0 auto', padding: '0 24px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', height: '72px', gap: '16px' }}>
 
         {/* Brand Logo */}
-        <Link
+        <BrandLogo
           to="/"
-          style={{ display: 'flex', alignItems: 'center', gap: '10px', textDecoration: 'none' }}
+          size="md"
+          showTagline
           title="Return to Home"
-        >
-          <div style={{
-            width: '40px',
-            height: '40px',
-            borderRadius: '12px',
-            backgroundColor: 'var(--forest-700)',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            color: '#FFFFFF',
-            boxShadow: 'var(--shadow-sm)'
-          }}>
-            <ShieldCheck size={24} />
-          </div>
-          <div>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-              <span style={{ fontSize: '20px', fontWeight: 800, color: 'var(--forest-900)', letterSpacing: '-0.03em' }}>
-                FixNear
-              </span>
-              <span style={{
-                fontSize: '10px',
-                fontWeight: 800,
-                letterSpacing: '0.08em',
-                backgroundColor: 'var(--forest-100)',
-                color: 'var(--forest-700)',
-                padding: '2px 6px',
-                borderRadius: '4px',
-                textTransform: 'uppercase'
-              }}>
-                Trust
-              </span>
-            </div>
-            <div style={{ fontSize: '11px', color: 'var(--text-muted)', fontWeight: 500 }}>
-              {t('nav.tagline', 'Verified Home Services')}
-            </div>
-          </div>
-        </Link>
+        />
 
         {/* Real Dynamic Location Selector Pill */}
         <div style={{ position: 'relative' }} ref={cityDropdownRef}>
@@ -269,7 +235,7 @@ export default function Navbar() {
                 style={{
                   fontSize: '13.5px',
                   fontWeight: location.pathname === '/admin' ? 700 : 600,
-                  color: location.pathname === '/admin' ? '#DC2626' : 'var(--text-secondary)',
+                  color: location.pathname === '/admin' ? 'var(--forest-800)' : 'var(--text-secondary)',
                   textDecoration: 'none'
                 }}
               >
@@ -281,7 +247,7 @@ export default function Navbar() {
                 style={{
                   fontSize: '13.5px',
                   fontWeight: location.pathname.startsWith('/admin/bookings') ? 700 : 600,
-                  color: location.pathname.startsWith('/admin/bookings') ? '#DC2626' : 'var(--text-secondary)',
+                  color: location.pathname.startsWith('/admin/bookings') ? 'var(--forest-800)' : 'var(--text-secondary)',
                   textDecoration: 'none'
                 }}
               >
@@ -293,7 +259,7 @@ export default function Navbar() {
                 style={{
                   fontSize: '13.5px',
                   fontWeight: location.pathname.startsWith('/admin/disputes') ? 700 : 600,
-                  color: location.pathname.startsWith('/admin/disputes') ? '#DC2626' : 'var(--text-secondary)',
+                  color: location.pathname.startsWith('/admin/disputes') ? 'var(--forest-800)' : 'var(--text-secondary)',
                   textDecoration: 'none'
                 }}
               >
@@ -499,7 +465,7 @@ export default function Navbar() {
               to="/admin"
               className="badge"
               style={{
-                backgroundColor: '#DC2626',
+                backgroundColor: 'var(--forest-700)',
                 color: '#FFFFFF',
                 fontWeight: 700,
                 fontSize: '12px',
@@ -577,7 +543,7 @@ export default function Navbar() {
                     right: '0',
                     width: '10px',
                     height: '10px',
-                    backgroundColor: role === 'admin' ? '#DC2626' : '#10B981',
+                    backgroundColor: role === 'admin' ? 'var(--forest-700)' : '#10B981',
                     borderRadius: '50%',
                     border: '2px solid #FFFFFF'
                   }} />

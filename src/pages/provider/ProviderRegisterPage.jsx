@@ -32,6 +32,7 @@ import { useAuth } from '../../context/AuthContext';
 import { useToast } from '../../context/ToastContext';
 import { useLanguage } from '../../context/LanguageContext';
 import { servicesAPI, providersAPI, uploadAPI } from '../../services/api';
+import BrandLogo from '../../components/common/BrandLogo';
 
 export default function ProviderRegisterPage() {
   const navigate = useNavigate();
@@ -412,7 +413,7 @@ export default function ProviderRegisterPage() {
 
   if (currentUser && role === 'customer') {
     return (
-      <div style={{ backgroundColor: 'var(--bg-warm)', minHeight: '80vh', padding: '60px 16px', display: 'flex', justifyContent: 'center', alignItems: 'center' }}>
+      <div style={{ backgroundColor: 'transparent', minHeight: '80vh', padding: '60px 16px', display: 'flex', justifyContent: 'center', alignItems: 'center' }}>
         <div style={{ maxWidth: '520px', width: '100%', backgroundColor: '#FFFFFF', borderRadius: 'var(--radius-lg)', padding: '36px 32px', textAlign: 'center', boxShadow: 'var(--shadow-md)', border: '1px solid var(--border-light)' }}>
           <div style={{ width: '56px', height: '56px', borderRadius: '50%', backgroundColor: 'var(--forest-50)', color: 'var(--forest-700)', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 16px auto' }}>
             <Wrench size={28} />
@@ -445,11 +446,14 @@ export default function ProviderRegisterPage() {
   }
 
   return (
-    <div style={{ backgroundColor: 'var(--bg-warm)', minHeight: '85vh', padding: '40px 16px 80px' }}>
+    <div style={{ backgroundColor: 'transparent', minHeight: '85vh', padding: '40px 16px 80px' }}>
       <div className="container" style={{ maxWidth: '780px' }}>
         
         {/* Header Banner */}
         <div style={{ textAlign: 'center', marginBottom: '32px' }}>
+          <div style={{ display: 'flex', justifyContent: 'center', marginBottom: '14px' }}>
+            <BrandLogo to="/" size="md" showTagline={false} centered />
+          </div>
           <div style={{
             display: 'inline-flex',
             alignItems: 'center',

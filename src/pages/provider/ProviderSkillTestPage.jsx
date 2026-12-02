@@ -34,6 +34,7 @@ import { useAuth } from '../../context/AuthContext';
 import { useToast } from '../../context/ToastContext';
 import { useLanguage } from '../../context/LanguageContext';
 import { skillTestAPI, servicesAPI, providersAPI } from '../../services/api';
+import BrandLogo from '../../components/common/BrandLogo';
 
 export default function ProviderSkillTestPage() {
   const { categoryId: urlCategory } = useParams();
@@ -302,7 +303,7 @@ export default function ProviderSkillTestPage() {
     const hasAnyPassed = skills.some((s) => s.passed);
 
     return (
-      <div style={{ backgroundColor: 'var(--bg-warm)', minHeight: '88vh', padding: '40px 16px' }}>
+      <div style={{ backgroundColor: 'transparent', minHeight: '88vh', padding: '40px 16px' }}>
         <div className="container" style={{ maxWidth: '820px' }}>
           
           {/* Header */}
@@ -316,9 +317,12 @@ export default function ProviderSkillTestPage() {
           }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: '16px' }}>
               <div>
-                <div style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', padding: '4px 10px', backgroundColor: 'var(--forest-50)', border: '1px solid var(--forest-100)', borderRadius: '20px', color: 'var(--forest-800)', fontSize: '12px', fontWeight: 700, marginBottom: '8px' }}>
-                  <ShieldCheck size={14} />
-                  <span>{t('providerTest.verifiedTrades', 'FixNear Verified Trades')}</span>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '12px', flexWrap: 'wrap', marginBottom: '12px' }}>
+                  <BrandLogo to="/provider/dashboard" size="sm" showTagline={false} />
+                  <div style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', padding: '4px 10px', backgroundColor: 'var(--forest-50)', border: '1px solid var(--forest-100)', borderRadius: '20px', color: 'var(--forest-800)', fontSize: '12px', fontWeight: 700 }}>
+                    <ShieldCheck size={14} />
+                    <span>{t('providerTest.verifiedTrades', 'FixNear Verified Trades')}</span>
+                  </div>
                 </div>
                 <h1 style={{ fontSize: '24px', fontWeight: 800, color: 'var(--forest-950)', margin: '0 0 6px 0' }}>
                   {t('providerTest.yourSkillTests', 'Your Skill Tests')}
@@ -558,7 +562,7 @@ export default function ProviderSkillTestPage() {
   // -----------------------------------------------------------------
   if (notSelectedError) {
     return (
-      <div style={{ backgroundColor: 'var(--bg-warm)', minHeight: '85vh', padding: '60px 16px' }}>
+      <div style={{ backgroundColor: 'transparent', minHeight: '85vh', padding: '60px 16px' }}>
         <div className="container" style={{ maxWidth: '580px', textAlign: 'center' }}>
           <div style={{
             backgroundColor: '#FFFFFF',
@@ -590,7 +594,7 @@ export default function ProviderSkillTestPage() {
 
   if (notPreparedMessage) {
     return (
-      <div style={{ backgroundColor: 'var(--bg-warm)', minHeight: '85vh', padding: '60px 16px' }}>
+      <div style={{ backgroundColor: 'transparent', minHeight: '85vh', padding: '60px 16px' }}>
         <div className="container" style={{ maxWidth: '580px', textAlign: 'center' }}>
           <div style={{
             backgroundColor: '#FFFFFF',
@@ -617,7 +621,7 @@ export default function ProviderSkillTestPage() {
 
   if (inCooldown) {
     return (
-      <div style={{ backgroundColor: 'var(--bg-warm)', minHeight: '85vh', padding: '60px 16px' }}>
+      <div style={{ backgroundColor: 'transparent', minHeight: '85vh', padding: '60px 16px' }}>
         <div className="container" style={{ maxWidth: '600px', textAlign: 'center' }}>
           <div style={{
             backgroundColor: '#FFFFFF',
@@ -683,7 +687,7 @@ export default function ProviderSkillTestPage() {
 
   if (loadError) {
     return (
-      <div style={{ backgroundColor: 'var(--bg-warm)', minHeight: '85vh', padding: '60px 16px' }}>
+      <div style={{ backgroundColor: 'transparent', minHeight: '85vh', padding: '60px 16px' }}>
         <div className="container" style={{ maxWidth: '580px', textAlign: 'center' }}>
           <div style={{
             backgroundColor: '#FFFFFF',
@@ -729,7 +733,7 @@ export default function ProviderSkillTestPage() {
     const isPassed = testResult.passed;
 
     return (
-      <div style={{ backgroundColor: 'var(--bg-warm)', minHeight: '88vh', padding: '60px 16px' }}>
+      <div style={{ backgroundColor: 'transparent', minHeight: '88vh', padding: '60px 16px' }}>
         <div className="container" style={{ maxWidth: '620px', textAlign: 'center' }}>
           <div style={{
             backgroundColor: '#FFFFFF',
@@ -833,7 +837,7 @@ export default function ProviderSkillTestPage() {
 
   if (!currentQ || !(currentQ.questionText || currentQ.question)) {
     return (
-      <div style={{ backgroundColor: 'var(--bg-warm)', minHeight: '85vh', padding: '60px 16px' }}>
+      <div style={{ backgroundColor: 'transparent', minHeight: '85vh', padding: '60px 16px' }}>
         <div className="container" style={{ maxWidth: '580px', textAlign: 'center' }}>
           <div style={{
             backgroundColor: '#FFFFFF',
@@ -866,7 +870,7 @@ export default function ProviderSkillTestPage() {
   }
 
   return (
-    <div style={{ backgroundColor: 'var(--bg-warm)', minHeight: '90vh', padding: '32px 16px' }}>
+    <div style={{ backgroundColor: 'transparent', minHeight: '90vh', padding: '32px 16px' }}>
       <div className="container" style={{ maxWidth: '780px' }}>
         
         {/* Exam Navigation Bar */}

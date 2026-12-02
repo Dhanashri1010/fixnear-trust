@@ -3,6 +3,7 @@ import { useNavigate, useLocation, Link } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
 import { useToast } from '../../context/ToastContext';
 import { useLanguage } from '../../context/LanguageContext';
+import BrandLogo from '../../components/common/BrandLogo';
 import { 
   ShieldCheck, 
   Mail, 
@@ -114,7 +115,7 @@ export default function LoginPage() {
       alignItems: 'center',
       justifyContent: 'center',
       padding: '40px 16px',
-      backgroundColor: 'var(--bg-warm)'
+      backgroundColor: 'transparent'
     }}>
       <div style={{
         width: '100%',
@@ -222,21 +223,10 @@ export default function LoginPage() {
           </button>
         </div>
 
-        {/* Dynamic Header based on selected tab */}
+        {/* Dynamic Header based on selected tab with consistent BrandLogo */}
         <div style={{ textAlign: 'center', marginBottom: '18px' }}>
-          <div style={{
-            width: '48px',
-            height: '48px',
-            borderRadius: '14px',
-            backgroundColor: loginRole === 'provider' ? 'var(--forest-800)' : 'var(--forest-700)',
-            color: '#FFFFFF',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            margin: '0 auto 10px auto',
-            boxShadow: 'var(--shadow-sm)'
-          }}>
-            {loginRole === 'provider' ? <Wrench size={24} /> : <ShieldCheck size={26} />}
+          <div style={{ display: 'flex', justifyContent: 'center', marginBottom: '14px' }}>
+            <BrandLogo to="/" size="md" showTagline={false} centered />
           </div>
           <h1 style={{ fontSize: '22px', fontWeight: 800, color: 'var(--forest-900)', letterSpacing: '-0.02em' }}>
             {loginRole === 'provider'
@@ -427,19 +417,19 @@ export default function LoginPage() {
               justifyContent: 'space-between',
               padding: '10px 14px',
               borderRadius: 'var(--radius-sm)',
-              backgroundColor: '#FEF2F2',
-              color: '#991B1B',
+              backgroundColor: 'var(--forest-50)',
+              color: 'var(--forest-800)',
               textDecoration: 'none',
               fontSize: '12.5px',
               fontWeight: 600,
-              border: '1px solid #FECACA'
+              border: '1px solid var(--forest-200)'
             }}
           >
             <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-              <Shield size={15} color="#DC2626" />
+              <Shield size={15} color="var(--forest-700)" />
               <span>{t('auth.adminPortalLink', 'Platform Staff? Administrator Console')}</span>
             </div>
-            <ArrowRight size={14} color="#DC2626" />
+            <ArrowRight size={14} color="var(--forest-700)" />
           </Link>
         </div>
 

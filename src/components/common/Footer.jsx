@@ -2,15 +2,17 @@ import React from 'react';
 import { ShieldCheck, CheckCircle2 } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { useLanguage } from '../../context/LanguageContext';
+import BrandLogo from './BrandLogo';
 
 export default function Footer() {
   const { t } = useLanguage();
 
   return (
     <footer style={{
-      backgroundColor: '#FFFFFF',
+      backgroundColor: 'rgba(255, 255, 255, 0.92)',
       borderTop: '1px solid var(--border-light)',
-      padding: '56px 0 32px 0'
+      padding: '56px 0 32px 0',
+      backdropFilter: 'blur(4px)'
     }}>
       <div className="container">
 
@@ -23,22 +25,8 @@ export default function Footer() {
         }}>
           {/* Col 1: Brand */}
           <div>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '14px' }}>
-              <div style={{
-                width: '32px',
-                height: '32px',
-                borderRadius: '8px',
-                backgroundColor: 'var(--forest-700)',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                color: '#FFFFFF'
-              }}>
-                <ShieldCheck size={20} />
-              </div>
-              <span style={{ fontSize: '18px', fontWeight: 800, color: 'var(--forest-900)' }}>
-                {t('brand.name', 'FixNear')} <span style={{ fontSize: '12px', color: 'var(--forest-600)' }}>{t('brand.tagline', 'TRUST')}</span>
-              </span>
+            <div style={{ marginBottom: '14px' }}>
+              <BrandLogo to="/" size="md" showTagline={false} />
             </div>
             <p style={{ fontSize: '13.5px', color: 'var(--text-secondary)', lineHeight: 1.6, marginBottom: '16px' }}>
               {t('footer.tagline', 'Verified local home repairs and maintenance with upfront pricing, certified technicians, and a 30-day warranty.')}

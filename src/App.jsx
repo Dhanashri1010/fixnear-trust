@@ -13,6 +13,7 @@ import { t } from './i18n/translations';
 // Common Components (Eager loaded for immediate structure)
 import Navbar from './components/common/Navbar';
 import Footer from './components/common/Footer';
+import AnimatedBackground from './components/common/AnimatedBackground';
 import UserActionModal from './components/common/UserActionModal';
 import BookingDrawerModal from './components/customer/BookingDrawerModal';
 import ProtectedRoute from './components/common/ProtectedRoute';
@@ -78,13 +79,17 @@ function AppLayout() {
   const isDashboard = location.pathname.startsWith('/admin') || location.pathname.startsWith('/provider');
 
   return (
-    <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column', backgroundColor: 'var(--bg-warm)' }}>
+    <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column', backgroundColor: 'var(--bg-warm)', position: 'relative' }}>
       
-      {/* Universal Top Navigation - hidden on admin login */}
-      {!isAdminLogin && <Navbar />}
+      {/* Subtle architectural & home-service animated canvas behind all content */}
+      <AnimatedBackground intensity={isDashboard ? 'subtle' : 'normal'} />
 
-      {/* Main View Router with Suspense */}
-      <main style={{ flex: 1, paddingBottom: '80px' }}>
+      <div style={{ position: 'relative', zIndex: 1, display: 'flex', flexDirection: 'column', flex: 1 }}>
+        {/* Universal Top Navigation - hidden on admin login */}
+        {!isAdminLogin && <Navbar />}
+
+        {/* Main View Router with Suspense */}
+        <main style={{ flex: 1, paddingBottom: '80px' }}>
         <Suspense fallback={<PageLoadingFallback />}>
           <Routes>
             {/* Customer Public & In-Service Routes */}
@@ -167,10 +172,11 @@ function AppLayout() {
             <Route path="*" element={<NotFoundPage />} />
           </Routes>
         </Suspense>
-      </main>
+        </main>
 
-      {/* Public Customer Footer (hidden on standalone auth screens) */}
-      {!isAuthPage && !isDashboard && <Footer />}
+        {/* Public Customer Footer (hidden on standalone auth screens) */}
+        {!isAuthPage && !isDashboard && <Footer />}
+      </div>
 
       {/* Interactive Booking Drawer / Modal */}
       <BookingDrawerModal 

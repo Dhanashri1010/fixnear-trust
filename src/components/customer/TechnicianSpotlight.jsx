@@ -63,7 +63,7 @@ export default function TechnicianSpotlight({ onSelectTechnician }) {
   };
 
   return (
-    <section id="technicians" className="section-spacing" style={{ backgroundColor: 'var(--bg-warm)' }}>
+    <section id="technicians" className="section-spacing" style={{ backgroundColor: 'transparent' }}>
       <div className="container">
         
         {/* Header */}

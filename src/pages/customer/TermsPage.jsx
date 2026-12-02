@@ -8,7 +8,7 @@ export default function TermsPage() {
   const { t } = useLanguage();
 
   return (
-    <div style={{ backgroundColor: 'var(--bg-warm)', minHeight: '85vh', padding: '36px 0 72px 0' }}>
+    <div style={{ backgroundColor: 'transparent', minHeight: '85vh', padding: '36px 0 72px 0' }}>
       <div className="container" style={{ maxWidth: '800px' }}>
         
         {/* Breadcrumb */}

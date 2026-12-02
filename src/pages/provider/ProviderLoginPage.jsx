@@ -8,6 +8,7 @@ import { useNavigate, useLocation, Link } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
 import { useToast } from '../../context/ToastContext';
 import { useLanguage } from '../../context/LanguageContext';
+import BrandLogo from '../../components/common/BrandLogo';
 import { 
   Wrench, 
   Mail, 
@@ -93,7 +94,7 @@ export default function ProviderLoginPage() {
       alignItems: 'center',
       justifyContent: 'center',
       padding: '48px 16px',
-      backgroundColor: 'var(--bg-warm)'
+      backgroundColor: 'transparent'
     }}>
       <div style={{
         width: '100%',
@@ -107,19 +108,8 @@ export default function ProviderLoginPage() {
 
         {/* Brand Header */}
         <div style={{ textAlign: 'center', marginBottom: '28px' }}>
-          <div style={{
-            width: '56px',
-            height: '56px',
-            borderRadius: '16px',
-            backgroundColor: 'var(--forest-100)',
-            display: 'inline-flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            color: 'var(--forest-800)',
-            marginBottom: '16px',
-            boxShadow: '0 2px 8px rgba(36, 74, 58, 0.12)'
-          }}>
-            <Wrench size={28} color="var(--forest-700)" />
+          <div style={{ display: 'flex', justifyContent: 'center', marginBottom: '14px' }}>
+            <BrandLogo to="/" size="md" showTagline={false} centered />
           </div>
 
           <div style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', marginBottom: '6px' }}>

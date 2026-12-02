@@ -266,7 +266,7 @@ export default function BookingFlowPage() {
   // SUCCESS SCREEN
   if (bookingConfirmed) {
     return (
-      <div style={{ backgroundColor: 'var(--bg-warm)', minHeight: '85vh', padding: '48px 0 72px 0' }}>
+      <div style={{ backgroundColor: 'transparent', minHeight: '85vh', padding: '48px 0 72px 0' }}>
         <div className="container" style={{ maxWidth: '640px' }}>
           <div className="card" style={{ padding: '36px', textAlign: 'center', backgroundColor: '#FFFFFF', borderRadius: 'var(--radius-xl)' }}>
             <div style={{
@@ -369,7 +369,7 @@ export default function BookingFlowPage() {
   }
 
   return (
-    <div style={{ backgroundColor: 'var(--bg-warm)', minHeight: '85vh', padding: '32px 0 72px 0' }}>
+    <div style={{ backgroundColor: 'transparent', minHeight: '85vh', padding: '32px 0 72px 0' }}>
       <div className="container" style={{ maxWidth: '820px' }}>
         
         {/* Breadcrumb Navigation */}

@@ -3,6 +3,7 @@ import { useNavigate, useLocation, Link } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
 import { useToast } from '../../context/ToastContext';
 import { useLanguage } from '../../context/LanguageContext';
+import BrandLogo from '../../components/common/BrandLogo';
 import { 
   ShieldCheck, 
   Mail, 
@@ -132,7 +133,7 @@ export default function SignUpPage() {
       alignItems: 'center',
       justifyContent: 'center',
       padding: '40px 16px',
-      backgroundColor: 'var(--bg-warm)'
+      backgroundColor: 'transparent'
     }}>
       <div style={{
         width: '100%',
@@ -182,19 +183,8 @@ export default function SignUpPage() {
 
         {/* Header */}
         <div style={{ textAlign: 'center', marginBottom: '24px' }}>
-          <div style={{
-            width: '52px',
-            height: '52px',
-            borderRadius: '16px',
-            backgroundColor: 'var(--forest-700)',
-            color: '#FFFFFF',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            margin: '0 auto 12px auto',
-            boxShadow: 'var(--shadow-md)'
-          }}>
-            <ShieldCheck size={30} />
+          <div style={{ display: 'flex', justifyContent: 'center', marginBottom: '14px' }}>
+            <BrandLogo to="/" size="md" showTagline={false} centered />
           </div>
           <h1 style={{ fontSize: '24px', fontWeight: 800, color: 'var(--forest-900)', letterSpacing: '-0.02em' }}>
             {t('auth.signupTitle', 'Create Your Account')}

@@ -14,12 +14,14 @@
   --bg-muted: #F0F3F0;
 
   /* Primary Accent: Forest Green */
+  --forest-950: #0C1B15;
   --forest-900: #13271F;
   --forest-800: #1B382C;
   --forest-700: #244A3A;
   /* Primary button & brand color */
   --forest-600: #2F5F4A;
   --forest-500: #3C7A5F;
+  --forest-200: #C8DDD0;
   --forest-100: #E8F0EA;
   /* Light sage tint for badges & active states */
   --forest-50: #F2F7F4;
@@ -30,6 +32,13 @@
   --sage-300: #93A69A;
   --sage-100: #E8F0EA;
   --sage-50: #F2F7F4;
+
+  /* Soft Supporting Badge Tokens */
+  --yellow-100: #FEF7E0;
+  --yellow-200: #F8E3A3;
+  --yellow-800: #8A5A10;
+  --blue-100: #EBF3FA;
+  --blue-700: #245B84;
 
   /* Status Colors */
   --color-error: #DC2626;
@@ -271,7 +280,7 @@ select {
 
 /* Glass & Backdrop Filters */
 .glass-nav {
-  background: rgba(250, 249, 246, 0.88);
+  background: rgba(247, 249, 247, 0.9);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--border-light);
@@ -1622,5 +1631,312 @@ textarea:focus {
 
   .lg\:w-80 {
     width: 20rem !important;
+  }
+}
+
+/* ===================================================================
+   FixNear Trust - Subtle Animated Background System
+   Outline architectural & home-service motifs on light warm canvas
+   =================================================================== */
+
+.fn-animated-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  user-select: none;
+  overflow: hidden;
+  color: var(--forest-600);
+}
+
+.fn-bg-grid {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(47, 95, 74, 0.08) 1px, transparent 1px);
+  background-size: 32px 32px;
+  opacity: 0.55;
+}
+
+.fn-motif {
+  position: absolute;
+  opacity: 0.07;
+  will-change: transform, opacity;
+}
+
+/* Balanced peripheral placement around content container */
+.fn-motif-house {
+  top: 96px;
+  left: 3%;
+  width: 118px;
+  height: 118px;
+  opacity: 0.075;
+}
+
+.fn-motif-circuit {
+  top: 108px;
+  right: 2.5%;
+  width: 210px;
+  height: 134px;
+  opacity: 0.07;
+}
+
+.fn-motif-gears {
+  top: 42%;
+  left: 1.5%;
+  width: 116px;
+  height: 116px;
+  opacity: 0.065;
+}
+
+.fn-motif-shield {
+  top: 46%;
+  right: 3%;
+  width: 96px;
+  height: 96px;
+  opacity: 0.075;
+}
+
+.fn-motif-pipes {
+  bottom: 72px;
+  left: 2.5%;
+  width: 196px;
+  height: 120px;
+  opacity: 0.068;
+}
+
+.fn-motif-tools {
+  bottom: 84px;
+  right: 3.5%;
+  width: 106px;
+  height: 106px;
+  opacity: 0.075;
+}
+
+.fn-motif-airflow {
+  top: 28%;
+  right: 16%;
+  width: 112px;
+  height: 76px;
+  opacity: 0.05;
+}
+
+.fn-motif-blueprint-node {
+  bottom: 24%;
+  left: 15%;
+  width: 84px;
+  height: 84px;
+  opacity: 0.05;
+}
+
+/* Even more discreet on data-heavy dashboards (admin & provider) */
+.fn-animated-bg.fn-bg-subtle .fn-bg-grid {
+  opacity: 0.35;
+}
+
+.fn-animated-bg.fn-bg-subtle .fn-motif {
+  opacity: 0.035;
+}
+
+.fn-animated-bg.fn-bg-subtle .fn-motif-airflow,
+.fn-animated-bg.fn-bg-subtle .fn-motif-blueprint-node {
+  display: none;
+}
+
+/* Keyframes: Smooth, calm & subtle architectural motion */
+@keyframes fnFloatSlow {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(4px, -10px, 0);
+  }
+}
+
+@keyframes fnFloatAlt {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(-5px, 9px, 0);
+  }
+}
+
+@keyframes fnDriftTilt {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(-4px, -8px, 0) rotate(4deg);
+  }
+}
+
+@keyframes fnBreathe {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+    opacity: 0.055;
+  }
+  50% {
+    transform: translate3d(0, -6px, 0);
+    opacity: 0.095;
+  }
+}
+
+@keyframes fnGearRotateCw {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes fnGearRotateCcw {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes fnCircuitTrace {
+  0% {
+    stroke-dashoffset: 60;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+.fn-anim-float-slow {
+  animation: fnFloatSlow 22s ease-in-out infinite;
+}
+
+.fn-anim-float-alt {
+  animation: fnFloatAlt 25s ease-in-out infinite;
+}
+
+.fn-anim-drift-tilt {
+  animation: fnDriftTilt 26s ease-in-out infinite;
+}
+
+.fn-anim-breathe {
+  animation: fnBreathe 18s ease-in-out infinite;
+}
+
+.fn-animated-bg.fn-bg-subtle .fn-anim-breathe {
+  animation: none;
+}
+
+.fn-gear-cw {
+  animation: fnGearRotateCw 52s linear infinite;
+}
+
+.fn-gear-ccw {
+  animation: fnGearRotateCcw 64s linear infinite;
+}
+
+.fn-circuit-line {
+  stroke-dasharray: 12 4;
+  animation: fnCircuitTrace 18s linear infinite;
+}
+
+.fn-circuit-line-alt {
+  animation-duration: 24s;
+  animation-direction: reverse;
+}
+
+/* Mobile responsiveness: reduced density & smaller amplitudes */
+@media (max-width: 768px) {
+  .fn-bg-desktop-only {
+    display: none !important;
+  }
+
+  .fn-bg-grid {
+    background-size: 28px 28px;
+    opacity: 0.38;
+  }
+
+  .fn-motif {
+    opacity: 0.048;
+  }
+
+  .fn-motif-house {
+    width: 78px;
+    height: 78px;
+    top: 84px;
+    left: 10px;
+  }
+
+  .fn-motif-circuit {
+    width: 132px;
+    height: 86px;
+    top: 88px;
+    right: 6px;
+  }
+
+  .fn-motif-shield {
+    width: 68px;
+    height: 68px;
+    top: 52%;
+    right: 8px;
+  }
+
+  .fn-motif-pipes {
+    width: 124px;
+    height: 78px;
+    bottom: 42px;
+    left: 6px;
+  }
+
+  .fn-motif-tools {
+    width: 72px;
+    height: 72px;
+    bottom: 48px;
+    right: 10px;
+  }
+
+  @keyframes fnFloatSlow {
+    0%, 100% {
+      transform: translate3d(0, 0, 0);
+    }
+    50% {
+      transform: translate3d(2px, -5px, 0);
+    }
+  }
+
+  @keyframes fnFloatAlt {
+    0%, 100% {
+      transform: translate3d(0, 0, 0);
+    }
+    50% {
+      transform: translate3d(-2px, 5px, 0);
+    }
+  }
+}
+
+/* Accessibility: respect prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  .fn-anim-float-slow,
+  .fn-anim-float-alt,
+  .fn-anim-drift-tilt,
+  .fn-anim-breathe,
+  .fn-gear-cw,
+  .fn-gear-ccw,
+  .fn-circuit-line,
+  .fn-circuit-line-alt {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+@media (max-width: 540px) {
+  .fn-nav-inner {
+    padding: 0 12px !important;
+    gap: 8px !important;
+  }
+
+  .fn-brand-tagline {
+    display: none;
   }
 }

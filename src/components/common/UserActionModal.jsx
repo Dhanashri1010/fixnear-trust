@@ -19,6 +19,7 @@ import { useAuth } from '../../context/AuthContext';
 import { useLanguage } from '../../context/LanguageContext';
 import { notificationsAPI, authAPI, getSocket } from '../../services/api';
 import InitialsAvatar from './InitialsAvatar';
+import BrandLogo from './BrandLogo';
 
 export default function UserActionModal({ activeAction, onClose }) {
   const [currentModalAction, setCurrentModalAction] = useState(activeAction);
@@ -194,11 +195,10 @@ export default function UserActionModal({ activeAction, onClose }) {
           justifyContent: 'space-between',
           alignItems: 'center'
         }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-            <span className="badge badge-forest" style={{ fontSize: '12px' }}>
-              FixNear
-            </span>
-            <h3 style={{ fontSize: '18px', fontWeight: 800 }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+            <BrandLogo size="sm" showTagline={false} />
+            <span style={{ color: 'var(--border-light)' }}>|</span>
+            <h3 style={{ fontSize: '17px', fontWeight: 800, color: 'var(--forest-900)' }}>
               {getActionHeading()}
             </h3>
           </div>

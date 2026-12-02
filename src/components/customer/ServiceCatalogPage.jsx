@@ -128,7 +128,7 @@ export default function ServiceCatalogPage() {
   );
 
   return (
-    <div style={{ backgroundColor: 'var(--bg-warm)', minHeight: '85vh', padding: '32px 0 72px 0' }}>
+    <div style={{ backgroundColor: 'transparent', minHeight: '85vh', padding: '32px 0 72px 0' }}>
       <div className="container">
         
         {/* Breadcrumb Navigation */}

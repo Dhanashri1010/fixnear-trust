@@ -120,7 +120,7 @@ export default function BookingTrackingPage() {
   // Loading State
   if (loading) {
     return (
-      <div style={{ backgroundColor: 'var(--bg-warm)', minHeight: '80vh', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+      <div style={{ backgroundColor: 'transparent', minHeight: '80vh', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
         <div style={{ textAlign: 'center', color: 'var(--text-muted)' }}>
           <Clock size={36} style={{ margin: '0 auto 12px auto', animation: 'spin 1.5s linear infinite' }} />
           <h3 style={{ fontSize: '18px', fontWeight: 700, color: 'var(--forest-900)' }}>{t('tracking.connecting')}</h3>
@@ -133,7 +133,7 @@ export default function BookingTrackingPage() {
   // Error State
   if (error || !booking) {
     return (
-      <div style={{ backgroundColor: 'var(--bg-warm)', minHeight: '80vh', padding: '60px 20px', textAlign: 'center' }}>
+      <div style={{ backgroundColor: 'transparent', minHeight: '80vh', padding: '60px 20px', textAlign: 'center' }}>
         <div className="container" style={{ maxWidth: '480px' }}>
           <div style={{
             width: '56px',
@@ -250,7 +250,7 @@ export default function BookingTrackingPage() {
   ];
 
   return (
-    <div style={{ backgroundColor: 'var(--bg-warm)', minHeight: '85vh', padding: '32px 0 72px 0' }}>
+    <div style={{ backgroundColor: 'transparent', minHeight: '85vh', padding: '32px 0 72px 0' }}>
       <div className="container" style={{ maxWidth: '980px' }}>
         
         {/* Breadcrumb Navigation */}

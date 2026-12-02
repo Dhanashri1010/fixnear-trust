@@ -69,7 +69,7 @@ export default function AvatarDropdown({ isOpen, onClose, onSelectOption = () =>
         <span style={{
           fontSize: '11px',
           fontWeight: 700,
-          backgroundColor: '#DC2626',
+          backgroundColor: 'var(--forest-700)',
           color: '#FFFFFF',
           padding: '2px 8px',
           borderRadius: '4px',
@@ -343,16 +343,16 @@ export default function AvatarDropdown({ isOpen, onClose, onSelectOption = () =>
               onClick={() => handleNavigate('/admin')}
               style={{
                 ...menuItemStyle,
-                backgroundColor: '#FEF2F2',
-                color: '#991B1B',
+                backgroundColor: 'var(--forest-50)',
+                color: 'var(--forest-900)',
                 fontWeight: 700
               }}
             >
               <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                <ShieldCheck size={16} color="#DC2626" />
+                <ShieldCheck size={16} color="var(--forest-700)" />
                 <span>{t('admin.deskTitle', 'Central Operations Desk')}</span>
               </div>
-              <ChevronRight size={14} color="#DC2626" />
+              <ChevronRight size={14} color="var(--forest-700)" />
             </button>
 
             <button 
